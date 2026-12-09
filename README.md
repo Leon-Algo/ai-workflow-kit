@@ -2,6 +2,13 @@
 
 > 张三、李四拿到这个仓库，用自己的 AI（WorkBuddy / Codex / Claude Code 等任何 agent）跑一遍「一键构建 skill」，20 分钟得到一套**完全属于自己的** AI 工作流：群聊自动总结、信息自动沉淀知识库、任务自动进多维表格。
 
+| 仓库 | 地址 | 适用 |
+|------|------|------|
+| GitHub（主仓） | https://github.com/Leon-Algo/ai-workflow-kit | 可访问外网的用户 |
+| Gitee（国内镜像） | https://gitee.com/li_jian-Lee/ai-workflow-kit | 国内用户，内容完全一致 |
+
+> 两个仓库保持同步，任意一个 clone 即可。Gitee 为主推入口时后续更新同样双端推送。
+
 ---
 
 ## 这是什么
