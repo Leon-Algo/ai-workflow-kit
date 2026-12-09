@@ -1,0 +1,10 @@
+# Git 整洁
+* text=auto eol=lf
+*.md text eol=lf
+*.html text eol=lf
+
+# 排除本地产物
+.workbuddy/
+*.bak-*
+Thumbs.db
+.DS_Store
