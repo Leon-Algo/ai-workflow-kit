@@ -1,7 +1,11 @@
 """SKILL.md frontmatter 校验：符合 agent skill 平台的硬性约束。"""
 import re
 import io
+import os
 import sys
+
+# 从脚本自身位置定位仓库根（脚本在 scripts/ 下），任意 cwd 均可执行
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 FILES = [
     "skills/group-chat-digest/SKILL.md",
@@ -12,7 +16,12 @@ FILES = [
 
 ok = True
 for f in FILES:
-    t = io.open(f, encoding="utf-8").read()
+    path = os.path.join(REPO_ROOT, f)
+    if not os.path.exists(path):
+        print("FAIL %s: file not found" % f)
+        ok = False
+        continue
+    t = io.open(path, encoding="utf-8").read()
     m = re.match(r"^---\s*\n(.*?)\n---\s*\n", t, re.S)
     if not m:
         print("FAIL %s: no frontmatter" % f)
