@@ -36,6 +36,9 @@ essays/
 
 **前提：装好 [WorkBuddy](https://www.workbuddy.cn)（≥ 4.6.4）。就这一个软件。**
 
+- 🐣 **完全零基础？直接跟保姆教程走**：[TUTORIAL-BEGINNER.md](TUTORIAL-BEGINNER.md) —— 每一步细化到"点哪个按钮、扫哪个码"，全程约 15 分钟
+- 有经验的人看这里（3 步）：
+
 1. clone 本仓库（或下载 zip）
 2. 把 `skills/one-click-builder/SKILL.md` 的内容发给 WorkBuddy，说：**「按这个文档执行，帮我构建我的个人 AI 工作流」**
 3. WorkBuddy 会引导你完成 **3 次扫码**：
