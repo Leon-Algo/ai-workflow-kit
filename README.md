@@ -42,7 +42,7 @@ essays/
 
 **② 在 WorkBuddy 对话框里说这句咒语**（复制粘贴即可）：
 
-> 请安装 GitHub 上的 ai-workflow-kit 技能包（仓库：Leon-Algo/ai-workflow-kit，国内镜像 gitee.com/li_jian-Lee/ai-workflow-kit），然后按其中 one-click-builder 技能的说明，帮我搭建我的个人 AI 工作流。
+> 帮我搭建我的个人 AI 工作流（安装 ai-workflow-kit 技能包，仓库：Leon-Algo/ai-workflow-kit，国内镜像 gitee.com/li_jian-Lee/ai-workflow-kit）
 
 **③ 按 WorkBuddy 的引导扫 3 次码**（每弹一个授权卡就扫一下）：
 - **微信助理**：微信扫码（之后微信就是你派活的日常入口）
@@ -50,6 +50,14 @@ essays/
 - **ima** connector → 手机 ima 扫码（它提醒时先在手机 ima App 建「待阅读」知识库，30 秒）
 
 **然后等验收报告。**剩下的全自动：拉取套件 → 装 skill → 建你的个人任务表 → 生成记忆文件 → 微信端到端实测。总耗时 ≈ 8 分钟，其中动手的只有 3 次扫码 + 1 次复制粘贴咒语。
+
+### 更无感的方式（技能已上架官方市场后可用）
+
+等本套件通过 [SkillHub](https://skillhub.tencent.com) / ClawHub 官方市场审核上架后，咒语自动缩短为一句人话：
+
+> **帮我搭建我的个人 AI 工作流**
+
+就这一句。WorkBuddy 会从技能市场自己找到套件、自己安装、自己引导扫码。上架进度见下方「路线图」。
 
 ### 跑通之后，工作发生在微信里
 
@@ -69,6 +77,14 @@ essays/
 - 工作流跑通 ≠ 一劳永逸。**AI 的记忆文件（MEMORY.md）需要你自己持续喂养**——你用得越多、补充越多，它越准。这是这套体系的唯一"成本"，也是它不可替代的价值。
 - ima 的知识库 API 只进不出（无删除/移动），去重需在 ima 客户端手动操作；「待阅读」库也需手动建（无建库 API）。
 - 视频号内容无直链，无法入库；纯图片/语音不适用本流程。
+
+## 路线图
+
+- [x] v0.1 套件成型（4 skills + 模板 + 思想文章），GitHub/Gitee 双端发布
+- [x] v0.2 咒语直装（对话安装 + builder 自举拉取，用户零下载）
+- [x] v0.3 微信助理纳入构建流程（扫 3 次码：微信/飞书/ima）
+- [ ] v0.4 **官方技能市场上架**（本仓库已含 `.codebuddy-plugin/marketplace.json`，格式与 WorkBuddy 官方市场一致；提交至 SkillHub / ClawHub 审核后，咒语缩短为一句"帮我搭建我的个人 AI 工作流"）
+- [ ] v0.5 市场源模式（配置本仓库为市场源后自动同步更新）
 
 ## License
 

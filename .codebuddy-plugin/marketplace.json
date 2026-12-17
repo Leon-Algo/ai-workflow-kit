@@ -1,0 +1,56 @@
+{
+    "name": "ai-workflow-kit",
+    "description": "AI Native 工作流套件：一键搭建个人 AI 工作流（微信派活 + 群聊总结 + ima 知识库 + 飞书任务表）",
+    "owner": {
+        "name": "Leon-Algo",
+        "email": "lijian.hzau.m.s@gmail.com"
+    },
+    "plugins": [
+        {
+            "name": "one-click-builder",
+            "displayName": "AI 工作流一键构建",
+            "description": "说一句话、扫 3 次码，自动搭建个人 AI 工作流：绑定微信助理（微信里随手派活）、连接飞书和 ima、创建个人任务表、装配群聊总结/知识库沉淀/任务管理三个技能，并生成 AI 长期记忆文件。全程约 8 分钟。",
+            "description_en": "One-sentence setup of a personal AI workflow: bind WeChat assistant, connect Feishu & ima, create a personal task bitable, install three workflow skills (group-chat digest, ima inbox, feishu bitable tasks), and generate the AI's long-term memory file.",
+            "version": "0.2.0",
+            "source": "./plugins/one-click-builder",
+            "category": "productivity",
+            "author": {
+                "name": "Leon-Algo",
+                "url": "https://github.com/Leon-Algo"
+            },
+            "homepage": "https://github.com/Leon-Algo/ai-workflow-kit",
+            "repository": "https://github.com/Leon-Algo/ai-workflow-kit",
+            "license": "MIT"
+        },
+        {
+            "name": "group-chat-digest",
+            "displayName": "群聊总结",
+            "description": "转发群聊记录即触发：极简干货摘要（像群友转述，不注水）+ 行动项自动进任务表 + 群内链接顺手存入 ima 知识库。",
+            "description_en": "Forward a group-chat transcript to get a blunt human-sounding digest, auto-extracted action items into your Feishu bitable, and links archived to ima.",
+            "version": "0.2.0",
+            "source": "./plugins/group-chat-digest",
+            "category": "productivity",
+            "license": "MIT"
+        },
+        {
+            "name": "ima-inbox",
+            "displayName": "ima 知识库沉淀",
+            "description": "转发公众号文章/网页/论文链接即静默存入 ima「待阅读」知识库：自动清洗跟踪参数、批量导入、计数汇报，不打扰不追问。",
+            "description_en": "Silently archive article links into your ima reading inbox with URL cleaning and batch import.",
+            "version": "0.2.0",
+            "source": "./plugins/ima-inbox",
+            "category": "productivity",
+            "license": "MIT"
+        },
+        {
+            "name": "feishu-bitable-tasks",
+            "displayName": "飞书任务表",
+            "description": "个人任务的唯一事实源：AI 只填标题和描述，状态/优先级/截止日由人流转。支持创建、查询、巡检、状态流转。",
+            "description_en": "Feishu bitable as the single source of truth for personal tasks. AI fills only title and description.",
+            "version": "0.2.0",
+            "source": "./plugins/feishu-bitable-tasks",
+            "category": "productivity",
+            "license": "MIT"
+        }
+    ]
+}
