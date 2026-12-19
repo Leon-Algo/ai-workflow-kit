@@ -59,19 +59,24 @@ Phase 0 自举拉取（无感知） → Phase 1 微信助理绑定（扫 1 次�
 
 任一授权失败/掉线 → **停在该阶段引导重连，不跳过**。
 
-## Phase 3 — 建个人任务表（推荐：官方模板一键创建）
+## Phase 3 — 建个人任务表（AI 全自动，用户零操作）
 
-**首选路径（模板法，保留全部自动化流）**：
+**唯一路径：飞书「复制文件」API 从官方模板复制。已实测 100% 成功，用户零点击。**
 
-1. 引导话术：「现在给你建个人任务表。打开这个链接：https://my.feishu.cn/base/BhHSbA12wa1X3fsXQjVcjVhVnWf —— 这是 LeonAIWorkflow 官方模板，点右上角『使用此模板』（或『保存副本』），飞书会把它复制成你自己名下的表格」
-2. 用户操作完成后 → 让用户把新表格的链接发回来（或从会话中解析）
-3. 从链接解析 `app_token` 与 `table_id`（链接形如 `https://my.feishu.cn/base/<app_token>?table=<table_id>`）
-4. **验证自动化流**：写入一条测试任务（只填标题「🔧 构建验收测试任务，可删除」）→ 稍等 10 秒读回 → 确认摘要/标签/分组自动生成（模板自带 LLM 自动化，这是模板法优于 API 建表的核心）→ 告知用户测试任务可删
-5. 回填 app_token/table_id 到 MEMORY.md
+固定步骤（飞书 connector 能力，等价于 `POST /drive/v1/files/copy`）：
 
-**备选路径（API 建表，仅当模板链接失效时）**：按 Phase 0 拉取的 `template.md` 规格走 connector API 建 7 字段 + 3 视图 + 测试任务。注意：API 建表不带 LLM 自动化流，需在交付说明中告知用户差异。
+1. 从模板复制出用户名下的新表（`BhHSbA12wa1X3fsXQjVcjVhVnWf` = LeonAIWorkflow 官方任务表模板，只读分享）：
+   - `drive +copy --token BhHSbA12wa1X3fsXQjVcjVhVnWf --type bitable --name "<用户名>的 AI 任务表" --folder-token my_space --as user`
+   - 返回 `data.file_token` = 新表 app_token，`data.url` = 新表链接
+2. **注意：副本的 table_id 会重新生成**，必须 `base +table-list --base-token <新app_token> --as user` 列表取「个人任务管理」的新 table_id
+3. **验证自动化流**：`base +record-batch-create`（JSON 只含 `任务标题` 一字段，值「🔧 构建验收测试任务，可删除」）→ 等 10 秒 → `base +record-get` 读回 → 确认任务摘要/任务标签/自定义分组三项自动生成 → `base +record-delete` 删掉测试任务
+4. 回填 app_token/table_id 到 MEMORY.md；把新表链接发给用户
 
-**模板说明**：模板源为飞书官方「简洁版-个人任务看板」迭代版，含 5 张表（任务管理/习惯打卡/学习成长/灵感收集/使用说明）与多条自动化流（定时提醒/工作流），只读分享。用户创建副本后归属用户自己，数据互不相通。
+实测已验证：复制成功 → 5 表结构完整（0 记录）→ 测试任务只填标题 → 摘要自动生成 + 标签自动判定四象限 + 自动归入"工作"分组 → 测试任务删除。**全程用户零操作。**
+
+**模板说明**：模板源为飞书官方「简洁版-个人任务看板」迭代版，含 5 张表（任务管理/习惯打卡/学习成长/灵感收集/使用说明）与多条自动化流（LLM 摘要/四象限自动判定/自动归类/定时提醒/工作流）。模板本体只读分享，副本归属用户自己，数据互不相通。
+
+**模板失效兜底**（模板被删/飞书调整）：走 connector API 按 Phase 0 拉取的 `template.md` 规格逐字段建表，并告知用户此路径不带 LLM 自动化，需在飞书表格内手动配置自动化。
 
 ## Phase 4 — 生成记忆文件（工作流的灵魂）
 
