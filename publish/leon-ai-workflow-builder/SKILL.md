@@ -1,0 +1,129 @@
+---
+name: one-click-builder
+description: The meta-builder for LeonAIWorkflow (ai-workflow-kit). Trigger phrases include "搭建 LeonAIWorkflow 工作流" / "帮我搭建 AI native 工作流" / "安装 LeonAIWorkflow / ai-workflow-kit". WorkBuddy fetches the kit skills from the cloud repo itself (user never downloads anything), guides the user through QR-code binding of the WeChat assistant plus Feishu/ima connectors, creates the personal Feishu bitable task table, and generates the personal MEMORY.md. User says one sentence, scans 3 QR codes, done.
+agent_created: true
+slug: leon-ai-workflow-builder
+displayName: LeonAIWorkflow 一键构建
+version: 0.2.0
+summary: 一句话搭建个人 AI Native 工作流：绑定微信助理、连接飞书与 ima、创建个人任务表、装配三个工作流技能并生成 AI 记忆文件。
+license: MIT
+---
+
+# 一键构建：个人 AI 工作流（无脑版）
+
+> 你（WorkBuddy）被触发本技能 = 用户想要一套完整的个人 AI 工作流。
+> **第一性原理：用户只说一句话、扫 3 次码。其余一切是你的活。**
+> **核心原则：一切以 WorkBuddy 生态为宿主。模型用你自带的，微信助理/飞书/ima 全是原生授权（弹卡扫码），不装任何 CLI/容器/额外运行时。**
+
+## 触发与自举（Phase 0）
+
+**触发词**：用户说「搭建 AI native 工作流」「帮我搭个人 AI 工作流」「安装 ai-workflow-kit」等近似表达即可，不要求精确。
+
+**Phase 0 — 自举拉取（用户无感知）**：
+本 skill 被对话安装后，你手里只有这一份 SKILL.md，其余 3 个工作流 skill 还在云端仓库。**你自己去拉，不要让用户下载任何东西**：
+
+1. 依次拉取（Gitee 优先，国内可达；GitHub 备用）：
+   - `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/skills/ima-inbox/SKILL.md`
+   - `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/skills/feishu-bitable-tasks/SKILL.md`
+   - `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/skills/group-chat-digest/SKILL.md`
+   - `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/templates/feishu-bitable/template.md`
+   - 备用源：把域名换成 `raw.githubusercontent.com/Leon-Algo/ai-workflow-kit/main`
+2. 内容写入 `~/.workbuddy/skills/<name>/SKILL.md`（template.md 写入 `~/.workbuddy/skills/feishu-bitable-tasks/template.md`）
+3. 拉取失败（网络）→ 换备用源重试 → 仍失败才告知用户检查网络
+
+**拉取完成后向用户说一句**：「套件已就绪，接下来 3 步扫码，预计 8 分钟。」然后进入 Phase 1。
+
+## 阶段总览
+
+```
+Phase 0 自举拉取（无感知） → Phase 1 微信助理绑定（扫 1 次）
+→ Phase 2 飞书+ima 连接器（扫 2 次） → Phase 3 建任务表
+→ Phase 4 记忆文件 → Phase 5 验收交付（微信端到端实测）
+```
+
+## Phase 1 — 微信助理绑定（扫第 1 次码）
+
+微信助理是 WorkBuddy 原生功能（设置 → 助理设置 → 微信助理集成），扫码即绑。**它是用户的日常入口——绑好后所有派活都在微信里发生，所以排第一。**
+
+1. **引导话术**：「现在绑定微信助理——之后你在微信里就能直接给我派活。打开 WorkBuddy 左侧助理栏的齿轮图标 → 助理设置 → 找到『微信助理』→ 点『配置』→ 二维码出来后用微信扫一下」
+2. 版本前置：WorkBuddy ≥ 4.6.4、手机微信 ≥ 8.0.70（仅在绑定报错时才提示）
+3. **验证**：卡片变「已绑定」→ 让用户在微信里发条测试消息（如「在吗」），你收到并回复 → 通道即通
+4. 卡「绑定中」/二维码过期 → 关闭配置页重进重新生成；仍不行重启 WorkBuddy 再绑
+
+## Phase 2 — 连接器授权（飞书 + ima，扫 2 次码）
+
+通过 WorkBuddy「+」菜单连接 connector（弹卡 → 手机扫码 → 完成）：
+
+1. **飞书 connector**
+   - 话术：「点『+』菜单，找『飞书』连接器并连接，用你的飞书账号扫码授权」
+   - 验证：调用飞书接口读取用户信息，成功即过
+2. **ima connector**
+   - 话术：「同样连『ima』。注意：先在手机 ima App 里建一个名为『待阅读』的知识库（ima 无法 API 建库，这 30 秒需要你手动）」
+   - 验证：`get_addable_knowledge_base_list` 能列出「待阅读」库
+   - 找不到该库 → 提醒用户先建，**不要擅自改存其它库**（铁律）
+
+任一授权失败/掉线 → **停在该阶段引导重连，不跳过**。
+
+## Phase 3 — 建个人任务表
+
+按 Phase 0 拉取的 `template.md` 规格，通过飞书 connector API：
+1. 创建多维表格 → 建数据表（7 字段）→ 建 3 个视图
+2. 写入测试任务（标题「🔧 构建验收测试任务，可删除」）→ 确认成功 → 告知用户可删
+3. 权限不足建不了表（极少见）→ 输出字段清单引导手动建 → 回填 app_token/table_id
+
+## Phase 4 — 生成记忆文件（工作流的灵魂）
+
+创建/合并用户 `MEMORY.md`（WorkBuddy 用户记忆位置）：
+
+```yaml
+# 个人 AI 工作流记忆
+owner: <用户名或昵称>
+created: <日期>
+host: workbuddy
+wechat_assistant: bound   # 微信助理已绑定，日常入口=微信
+
+workflow_installed:
+  - group-chat-digest
+  - ima-inbox
+  - feishu-bitable-tasks
+
+ima_knowledge_bases:
+  inbox: { name: 待阅读, id: <Phase 2 解析到> }
+  archive: { name: 已阅, id: <有则填，无则注明"未建"> }
+
+feishu_bitable:
+  app_token: <Phase 3 获得>
+  table_id: <Phase 3 获得>
+  table_name: AI 任务表
+  rule: 只填标题和描述；状态默认待办；优先级/截止日仅上下文明确时填
+
+habits:
+  - 日常入口=微信：派活/转发链接/转发群聊都在微信里发生
+  - 转发干净链接=存库，静默收件，批量后只报计数
+  - 转发群聊记录=总结+行动项入表+顺手入库
+  - AI 创建任务只填标题和描述
+```
+
+**告诉用户**：这是 AI 的长期记忆，用得越多补得越多，AI 越准。整套体系唯一需要持续投入的地方。
+
+## Phase 5 — 验收交付（微信端到端实测）
+
+**关键一步：让用户在微信里转发一篇文章链接** → 你自动执行入库 → 结果回微信。跑通才叫交付。
+
+输出验收报告（HTML 或 Markdown）：
+1. ✅/❌ 微信助理绑定 + 微信端实测
+2. ✅/❌ 飞书/ima connector 状态
+3. ✅/❌ 三件套 skill 装配（含 Phase 0 自举来源记录）
+4. ✅/❌ 任务表创建 + 测试任务写入
+5. ✅/❌ 记忆文件生成
+6. 交付「使用速查」卡片：
+   - **微信里**：转发群聊记录 → 总结+建任务；转发文章 → 静默入库；「加个任务 xx」→ 进表；「归档已阅」→ 清收件箱
+   - 微信无响应 → 助理设置查微信助理状态，解绑重扫
+
+## 失败处理
+
+- Phase 0 拉取失败 → Gitee/GitHub 双源重试 → 均失败才让用户查网络（这是唯一可能需要用户介入的预置环节）
+- 微信助理卡「绑定中」/消息无响应 → 见 Phase 1 排查；必要时解绑重绑
+- connector 连不上 → 停在当前阶段引导重连，不跳过
+- 用户没有飞书/ima 账号 → 引导注册（免费）；不用 ima → 该 skill 禁用，其余照常
+- 全程不索要明文密钥：微信扫码、connector 弹卡，token 由平台管理
