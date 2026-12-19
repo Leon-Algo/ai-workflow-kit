@@ -89,3 +89,11 @@ essays/
 ## License
 
 MIT — 拿走即用，改完欢迎 PR 回来。
+
+## 更多 Leon 自研 Skill（陆续上架中）
+
+| Skill | 状态 | 说明 |
+|---|---|---|
+| LeonAIWorkflow 四件套 | ✅ 已上架 | builder / 群聊总结 / ima 收件箱 / 飞书任务表 |
+| wechat-mp-sync | 🔄 准备中 | 公众号文章全量同步到飞书台账 + 本地归档 + 删文检测（通用性强，无私有凭据） |
+| lark-task-board | 🔒 暂不公开 | 绑定个人看板 base token，需先抽象为通用版 |
