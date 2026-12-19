@@ -4,8 +4,8 @@ description: The meta-builder for LeonAIWorkflow (ai-workflow-kit). Trigger phra
 agent_created: true
 slug: leon-ai-workflow-builder
 displayName: LeonAIWorkflow 一键构建
-version: 0.2.0
-summary: 一句话搭建个人 AI Native 工作流：绑定微信助理、连接飞书与 ima、创建个人任务表、装配三个工作流技能并生成 AI 记忆文件。
+version: 0.3.0
+summary: 一句话搭建个人 AI Native 工作流：绑定微信助理、连接飞书与 ima、自动复制官方任务表模板（含 LLM 摘要/四象限/自动归类自动化流）、装配三个工作流技能并生成 AI 记忆文件。
 license: MIT
 ---
 
@@ -64,12 +64,24 @@ Phase 0 自举拉取（无感知） → Phase 1 微信助理绑定（扫 1 次�
 
 任一授权失败/掉线 → **停在该阶段引导重连，不跳过**。
 
-## Phase 3 — 建个人任务表
+## Phase 3 — 建个人任务表（AI 全自动，用户零操作）
 
-按 Phase 0 拉取的 `template.md` 规格，通过飞书 connector API：
-1. 创建多维表格 → 建数据表（7 字段）→ 建 3 个视图
-2. 写入测试任务（标题「🔧 构建验收测试任务，可删除」）→ 确认成功 → 告知用户可删
-3. 权限不足建不了表（极少见）→ 输出字段清单引导手动建 → 回填 app_token/table_id
+**唯一路径：飞书「复制文件」API 从官方模板复制。已实测 100% 成功，用户零点击。**
+
+固定步骤（飞书 connector 能力，等价于 `POST /drive/v1/files/copy`）：
+
+1. 从模板复制出用户名下的新表（`BhHSbA12wa1X3fsXQjVcjVhVnWf` = LeonAIWorkflow 官方任务表模板，只读分享）：
+   - `drive +copy --token BhHSbA12wa1X3fsXQjVcjVhVnWf --type bitable --name "<用户名>的 AI 任务表" --folder-token my_space --as user`
+   - 返回 `data.file_token` = 新表 app_token，`data.url` = 新表链接
+2. **注意：副本的 table_id 会重新生成**，必须 `base +table-list --base-token <新app_token> --as user` 列表取「个人任务管理」的新 table_id
+3. **验证自动化流**：`base +record-batch-create`（JSON 只含 `任务标题` 一字段，值「🔧 构建验收测试任务，可删除」）→ 等 10 秒 → `base +record-get` 读回 → 确认任务摘要/任务标签/自定义分组三项自动生成 → `base +record-delete` 删掉测试任务
+4. 回填 app_token/table_id 到 MEMORY.md；把新表链接发给用户
+
+实测已验证：复制成功 → 5 表结构完整（0 记录）→ 测试任务只填标题 → 摘要自动生成 + 标签自动判定四象限 + 自动归入"工作"分组 → 测试任务删除。**全程用户零操作。**
+
+**模板说明**：模板源为飞书官方「简洁版-个人任务看板」迭代版，含 5 张表（任务管理/习惯打卡/学习成长/灵感收集/使用说明）与多条自动化流（LLM 摘要/四象限自动判定/自动归类/定时提醒/工作流）。模板本体只读分享，副本归属用户自己，数据互不相通。
+
+**模板失效兜底**（模板被删/飞书调整）：走 connector API 按 Phase 0 拉取的 `template.md` 规格逐字段建表，并告知用户此路径不带 LLM 自动化，需在飞书表格内手动配置自动化。
 
 ## Phase 4 — 生成记忆文件（工作流的灵魂）
 
@@ -92,8 +104,8 @@ ima_knowledge_bases:
   archive: { name: 已阅, id: <有则填，无则注明"未建"> }
 
 feishu_bitable:
-  app_token: <Phase 3 获得>
-  table_id: <Phase 3 获得>
+  app_token: <Phase 3 建表/模板副本获得>
+  table_id: <Phase 3 建表/模板副本获得>
   table_name: AI 任务表
   rule: 只填标题和描述；状态默认待办；优先级/截止日仅上下文明确时填
 

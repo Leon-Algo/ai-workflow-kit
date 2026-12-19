@@ -42,7 +42,7 @@ essays/
 
 **② 在 WorkBuddy 对话框里说这句咒语**（复制粘贴即可）：
 
-> 帮我搭建 LeonAIWorkflow 工作流（安装 ai-workflow-kit 技能包，仓库：Leon-Algo/ai-workflow-kit，国内镜像 gitee.com/li_jian-Lee/ai-workflow-kit）
+> 帮我搭建 LeonAIWorkflow 工作流
 
 **③ 按 WorkBuddy 的引导扫 3 次码**（每弹一个授权卡就扫一下）：
 - **微信助理**：微信扫码（之后微信就是你派活的日常入口）

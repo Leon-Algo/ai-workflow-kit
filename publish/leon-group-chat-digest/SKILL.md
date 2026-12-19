@@ -4,7 +4,7 @@ description: This skill should be used when the user forwards WeChat/IM group-ch
 agent_created: true
 slug: leon-group-chat-digest
 displayName: LeonAIWorkflow 群聊总结
-version: 0.2.0
+version: 0.3.0
 summary: 转发群聊记录即触发：极简干货摘要（群友转述口吻、不注水）+ 行动项自动进飞书任务表 + 群内链接自动存入 ima 知识库。
 license: MIT
 ---

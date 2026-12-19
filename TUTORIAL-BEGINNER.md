@@ -16,13 +16,13 @@
 
 ---
 
-## 第 1 步：说一句"咒语"（约 1 分钟）
+## 第 1 步：说一句"咒语"（约 10 秒）
 
 不需要下载任何东西。直接在 WorkBuddy 的聊天输入框里，**复制粘贴这句话**，然后回车发送：
 
-> 请安装 GitHub 上的 ai-workflow-kit 技能包（仓库：Leon-Algo/ai-workflow-kit，国内镜像 gitee.com/li_jian-Lee/ai-workflow-kit），然后按其中 one-click-builder 技能的说明，帮我搭建 LeonAIWorkflow 工作流。
+> 帮我搭建 LeonAIWorkflow 工作流
 
-WorkBuddy 会自己去云端拉取套件并开始构建。
+WorkBuddy 会自己去 SkillHub 找到技能包、拉取套件并开始构建。（如果它说找不到，再补一句"从 SkillHub 安装 LeonAIWorkflow"即可。）
 
 ✅ **检查点**：WorkBuddy 回复"套件已就绪，接下来 3 步扫码，预计 8 分钟"之类的话，说明它拿到东西了。
 
