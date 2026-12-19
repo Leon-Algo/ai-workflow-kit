@@ -1,6 +1,6 @@
 {
-    "name": "leon-ai-workflow-marketplace",
-    "description": "Leon.AI Workflow 技能市场：一键搭建个人 AI Native 工作流（微信派活 + 群聊总结 + ima 知识库 + 飞书任务表）",
+    "name": "leonaiworkflow-marketplace",
+    "description": "LeonAIWorkflow 技能市场：一键搭建个人 AI Native 工作流（微信派活 + 群聊总结 + ima 知识库 + 飞书任务表）",
     "owner": {
         "name": "Leon-Algo",
         "email": "lijian.hzau.m.s@gmail.com"
@@ -8,7 +8,7 @@
     "plugins": [
         {
             "name": "one-click-builder",
-            "displayName": "Leon.AI 工作流一键构建",
+            "displayName": "LeonAIWorkflow 工作流一键构建",
             "description": "说一句话、扫 3 次码，自动搭建个人 AI 工作流：绑定微信助理（微信里随手派活）、连接飞书和 ima、创建个人任务表、装配群聊总结/知识库沉淀/任务管理三个技能，并生成 AI 长期记忆文件。全程约 8 分钟。",
             "description_en": "One-sentence setup of a personal AI workflow: bind WeChat assistant, connect Feishu & ima, create a personal task bitable, install three workflow skills (group-chat digest, ima inbox, feishu bitable tasks), and generate the AI's long-term memory file.",
             "version": "0.2.0",

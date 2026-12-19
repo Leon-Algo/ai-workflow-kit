@@ -1,6 +1,6 @@
 # 为什么要把自己的信息完全交给 AI？——从"原子判断"说起
 
-> 配套工具：本仓库的 [Leon.AI Workflow](../README.md)。工具层教你怎么做，这篇回答"凭什么"。
+> 配套工具：本仓库的 [LeonAIWorkflow](../README.md)。工具层教你怎么做，这篇回答"凭什么"。
 > 理论底料：《奇点之后：我们应当如何生存》（[原文链接](https://mp.weixin.qq.com/s/46QuH8oNgAMbP33jDRUgEg)），本文在其"原子判断"概念上做工程化延伸。
 
 ## 先说结论
@@ -53,4 +53,4 @@ AI = 记忆层 + 提炼层（记住了什么、哪些有用、怎么呈现）
 
 ---
 
-*延伸阅读与工具：[Leon.AI Workflow — 一键构建你的个人 AI 工作流](../README.md)*
+*延伸阅读与工具：[LeonAIWorkflow — 一键构建你的个人 AI 工作流](../README.md)*
