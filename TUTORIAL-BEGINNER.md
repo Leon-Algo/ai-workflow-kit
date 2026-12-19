@@ -20,7 +20,7 @@
 
 不需要下载任何东西。直接在 WorkBuddy 的聊天输入框里，**复制粘贴这句话**，然后回车发送：
 
-> 请安装 GitHub 上的 ai-workflow-kit 技能包（仓库：Leon-Algo/ai-workflow-kit，国内镜像 gitee.com/li_jian-Lee/ai-workflow-kit），然后按其中 one-click-builder 技能的说明，帮我搭建我的个人 AI 工作流。
+> 请安装 GitHub 上的 ai-workflow-kit 技能包（仓库：Leon-Algo/ai-workflow-kit，国内镜像 gitee.com/li_jian-Lee/ai-workflow-kit），然后按其中 one-click-builder 技能的说明，帮我搭建 Leon.AI 工作流。
 
 WorkBuddy 会自己去云端拉取套件并开始构建。
 

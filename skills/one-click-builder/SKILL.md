@@ -1,6 +1,6 @@
 ---
 name: one-click-builder
-description: The meta-builder for the AI Workflow Kit. Trigger phrases include "帮我搭建 AI native 工作流" / "搭建个人 AI 工作流" / "安装 ai-workflow-kit". WorkBuddy fetches the kit skills from the cloud repo itself (user never downloads anything), guides the user through QR-code binding of the WeChat assistant plus Feishu/ima connectors, creates the personal Feishu bitable task table, and generates the personal MEMORY.md. User says one sentence, scans 3 QR codes, done.
+description: The meta-builder for Leon.AI Workflow (ai-workflow-kit). Trigger phrases include "搭建 Leon.AI 工作流" / "帮我搭建 AI native 工作流" / "安装 Leon.AI Workflow / ai-workflow-kit". WorkBuddy fetches the kit skills from the cloud repo itself (user never downloads anything), guides the user through QR-code binding of the WeChat assistant plus Feishu/ima connectors, creates the personal Feishu bitable task table, and generates the personal MEMORY.md. User says one sentence, scans 3 QR codes, done.
 agent_created: true
 ---
 

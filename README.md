@@ -1,6 +1,6 @@
-# AI Workflow Kit — 把自己变成 AI 的接口：一键构建你的个人 AI 工作流
+# Leon.AI Workflow — 把自己变成 AI 的接口：一键构建你的个人 AI 工作流
 
-> 你已经有 [WorkBuddy](https://www.workbuddy.cn) 了吗？那就够了。把「一键构建 skill」交给它，说一句"执行"，扫 3 次码（微信助理 + 飞书 + ima），8 分钟得到一套**完全属于自己的** AI 工作流：**微信里随手派活**、群聊自动总结、信息自动沉淀知识库、任务自动进多维表格。不装任何其他软件。
+> **Leon.AI Workflow** 是一套专有名词命名的 AI Native 工作流标准（避免与通用"AI 工作流"混淆）。你已经有 [WorkBuddy](https://www.workbuddy.cn) 了吗？那就够了。对它说一句"**帮我搭建 Leon.AI 工作流**"，扫 3 次码（微信助理 + 飞书 + ima），8 分钟得到一套**完全属于自己的** AI 工作流：**微信里随手派活**、群聊自动总结、信息自动沉淀知识库、任务自动进多维表格。不装任何其他软件。
 
 | 仓库 | 地址 | 适用 |
 |------|------|------|
@@ -13,7 +13,7 @@
 
 ## 这是什么
 
-一套「**给 WorkBuddy 用的工作流套件**」——不是给你用的软件。模型是 WorkBuddy 自带的（免费），飞书和 ima 通过 WorkBuddy 的 connector 扫码授权，全程不需要命令行、不需要 API key、不需要装任何其他东西。
+一套「**Leon.AI 工作流**」套件————不是给你用的软件。模型是 WorkBuddy 自带的（免费），飞书和 ima 通过 WorkBuddy 的 connector 扫码授权，全程不需要命令行、不需要 API key、不需要装任何其他东西。
 
 ```
 skills/
@@ -42,7 +42,7 @@ essays/
 
 **② 在 WorkBuddy 对话框里说这句咒语**（复制粘贴即可）：
 
-> 帮我搭建我的个人 AI 工作流（安装 ai-workflow-kit 技能包，仓库：Leon-Algo/ai-workflow-kit，国内镜像 gitee.com/li_jian-Lee/ai-workflow-kit）
+> 帮我搭建 Leon.AI 工作流（安装 ai-workflow-kit 技能包，仓库：Leon-Algo/ai-workflow-kit，国内镜像 gitee.com/li_jian-Lee/ai-workflow-kit）
 
 **③ 按 WorkBuddy 的引导扫 3 次码**（每弹一个授权卡就扫一下）：
 - **微信助理**：微信扫码（之后微信就是你派活的日常入口）
