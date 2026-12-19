@@ -4,7 +4,7 @@ description: The meta-builder for LeonAIWorkflow (ai-workflow-kit). Trigger phra
 agent_created: true
 slug: leon-ai-workflow-builder
 displayName: LeonAIWorkflow 一键构建
-version: 0.3.3
+version: 0.4.0
 summary: 一句话搭建个人 AI Native 工作流：AI 主动弹出微信绑定与飞书/ima 授权（用户只扫码）；自动复制官方任务表模板（含自动化流）、装配三件套、生成记忆文件。
 license: MIT
 ---
