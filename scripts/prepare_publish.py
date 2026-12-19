@@ -9,15 +9,15 @@ SPECS = {
         'summary': '一句话搭建个人 AI Native 工作流：AI 主动弹出微信绑定与飞书/ima 授权（用户只扫码）；自动复制官方任务表模板（含自动化流）、装配三件套、生成记忆文件。',
     },
     'group-chat-digest': {
-        'slug': 'leon-group-chat-digest', 'displayName': 'LeonAIWorkflow 群聊总结', 'version': '0.3.1',
+        'slug': 'leon-group-chat-digest', 'displayName': 'LeonAIWorkflow 群聊总结', 'version': '0.3.2',
         'summary': '转发群聊记录即触发：极简干货摘要 + 行动项自动进飞书任务表 + 群内链接自动存入 ima 知识库。',
     },
     'ima-inbox': {
-        'slug': 'leon-ima-inbox', 'displayName': 'LeonAIWorkflow ima 收件箱', 'version': '0.3.1',
+        'slug': 'leon-ima-inbox', 'displayName': 'LeonAIWorkflow ima 收件箱', 'version': '0.3.2',
         'summary': '转发公众号文章/网页/论文链接即静默存入 ima「待阅读」：自动清洗跟踪参数、批量导入、计数汇报。',
     },
     'feishu-bitable-tasks': {
-        'slug': 'leon-feishu-bitable-tasks', 'displayName': 'LeonAIWorkflow 飞书任务表', 'version': '0.3.1',
+        'slug': 'leon-feishu-bitable-tasks', 'displayName': 'LeonAIWorkflow 飞书任务表', 'version': '0.3.2',
         'summary': '飞书多维表格作为个人任务唯一事实源：AI 只填标题和描述，支持创建/查询/巡检/状态流转。',
     },
 }

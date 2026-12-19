@@ -4,7 +4,7 @@ description: This skill should be used when the user pastes or forwards links (o
 agent_created: true
 slug: leon-ima-inbox
 displayName: LeonAIWorkflow ima 收件箱
-version: 0.3.1
+version: 0.3.2
 summary: 转发公众号文章/网页/论文链接即静默存入 ima「待阅读」：自动清洗跟踪参数、批量导入、计数汇报。
 license: MIT
 ---

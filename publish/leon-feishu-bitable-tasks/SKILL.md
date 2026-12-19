@@ -4,7 +4,7 @@ description: This skill should be used when the AI needs to create/update/query 
 agent_created: true
 slug: leon-feishu-bitable-tasks
 displayName: LeonAIWorkflow 飞书任务表
-version: 0.3.1
+version: 0.3.2
 summary: 飞书多维表格作为个人任务唯一事实源：AI 只填标题和描述，支持创建/查询/巡检/状态流转。
 license: MIT
 ---
