@@ -5,7 +5,7 @@ agent_created: true
 slug: leon-ima-inbox
 displayName: LeonAIWorkflow ima 收件箱
 version: 0.3.1
-summary: 转发公众号文章/网页/论文链接即静默存入 ima「待阅读」：自动清洗跟踪参数、批量导入、计数汇报，不打扰不追问。
+summary: 转发公众号文章/网页/论文链接即静默存入 ima「待阅读」：自动清洗跟踪参数、批量导入、计数汇报。
 license: MIT
 ---
 
