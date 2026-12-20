@@ -4,7 +4,7 @@ description: The meta-builder for LeonAIWorkflow (ai-workflow-kit). Trigger phra
 agent_created: true
 slug: leon-ai-workflow-builder
 displayName: LeonAIWorkflow 一键构建
-version: 0.4.1
+version: 0.5.0
 summary: 一句话搭建个人 AI Native 工作流：AI 主动弹出微信绑定与飞书/ima 授权（用户只扫码）；自动复制官方任务表模板（含自动化流）、装配三件套、生成记忆文件。
 license: MIT
 ---
@@ -75,6 +75,24 @@ Phase 0 自举拉取（无感知） → Phase 1 微信助理绑定（扫 1 次�
 2. 连接后查「待阅读」库：
    - 存在 → 继续。
    - 不存在 → **唯一需要用户动手的点**：「请在手机 ima App 里新建一个知识库，名字：待阅读（30 秒）。建好后我会自动检测到」→ 每 10 秒轮询 `get_addable_knowledge_base_list` 直到出现，自动继续，不问用户。
+
+
+
+### 关键技术细节（照抄执行，不要发挥）
+
+- **URI 拉起绑定页**：
+  - Windows: `start workbuddy://channels`（cmd）或 `Start-Process "workbuddy://channels"`（PowerShell）
+  - macOS: `open "workbuddy://channels"`
+  - 效果：WorkBuddy 主窗口直接跳到助理/渠道绑定页，微信助理的二维码就在屏幕上，用户不需要找任何菜单
+- **绑定状态检测文件**：Windows `%USERPROFILE%\.workbuddy\agent-im-bindings.json`；macOS `~/.workbuddy/agent-im-bindings.json`
+  - 绑定成功标志：JSON 中出现 `channelType` 含 wechat/wx 且 `status: "bound"` 的记录
+  - 全新电脑此文件可能不存在 = 从未绑定过，正常现象
+  - 用户扫码成功后此文件会立即更新——轮询它即是状态检测
+- **ima 待阅读库轮询**：每 10 秒调 `get_addable_knowledge_base_list`，出现名为「待阅读」的库 → 立即解析 knowledge_base_id 写入 MEMORY.md → 自动继续
+
+### 用户不会软件操作时的兜底话术
+
+如果用户说"找不到二维码/没弹出窗口"：重新执行一次 URI 打开命令（WorkBuddy 窗口会前置并跳转）。仍不行 → 「请把 WorkBuddy 完全关闭后重新打开，我再帮你打开一次」→ 重试。永远给用户下一步，不给排查步骤。
 
 ### ima 建库的补充说明
 
