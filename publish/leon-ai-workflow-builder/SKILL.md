@@ -4,7 +4,7 @@ description: The meta-builder for LeonAIWorkflow (ai-workflow-kit). Trigger phra
 agent_created: true
 slug: leon-ai-workflow-builder
 displayName: LeonAIWorkflow 一键构建
-version: 0.4.0
+version: 0.4.1
 summary: 一句话搭建个人 AI Native 工作流：AI 主动弹出微信绑定与飞书/ima 授权（用户只扫码）；自动复制官方任务表模板（含自动化流）、装配三件套、生成记忆文件。
 license: MIT
 ---
@@ -43,36 +43,42 @@ Phase 0 自举拉取（无感知） → Phase 1 微信助理绑定（扫 1 次�
 
 ## Phase 1+2 — 连接微信 / 飞书 / ima（AI 主动触发，用户只扫码）
 
-**核心原则（必须遵守）**：
-- **连接是平台层的事。** 你绝不教用户点「+」菜单、找连接器、进设置页——所有菜单路径指引一律禁止出现在你的回复里。
-- **你的动作：拉起界面（open URI）→ 一句话话术 → 轮询自检 → 自动继续。** 绝不问用户"完成了吗"。
+**核心铁律（违反即失败）**：
+1. **你的回复中禁止出现任何操作指引**——"打开设置""点齿轮""找连接器""点+菜单"这类词一律不许说。用户是零基础者，只会看屏幕上的弹窗。
+2. **你的职责是执行，不是教学。** 每一步你先自己做（调用工具/执行命令），做完只留一句话术引导扫码。
+3. **状态你自己检测**，永远不问用户"好了吗/连上了吗"。
 
-### 执行顺序
+### 执行序列（严格按序，每步做完再下一步）
 
-**① 微信助理（扫第 1 次码）**
+**① 微信助理绑定**
 
-1. 检测：读 `%USERPROFILE%\.workbuddy\agent-im-bindings.json`（macOS: `~/.workbuddy/agent-im-bindings.json`），存在 `channelType` 含 wechat/wx 且 `status: "bound"` → 已绑定，跳过。文件不存在 = 从未绑定。
-2. 未绑定 → **执行** `open "workbuddy://channels"`（Windows: `start workbuddy://channels`）→ WorkBuddy 主窗口直接跳到助理/渠道绑定页，二维码就在用户屏幕上。
+1. 检测已绑定：读 `%USERPROFILE%\.workbuddy\agent-im-bindings.json`（macOS: `~/.workbuddy/agent-im-bindings.json`）。存在 `channelType` 含 wechat/wx 且 `status: "bound"` → 已绑定，跳过。
+2. 未绑定 → **执行系统命令打开绑定页**：
+   - Windows: `start workbuddy://channels`
+   - macOS: `open "workbuddy://channels"`
+   - （`workbuddy://channels` 是 WorkBuddy 注册的 URI scheme，直达助理/渠道绑定页，二维码会出现在弹出的 WorkBuddy 窗口中）
 3. 只说一句：「**请在微信里扫屏幕上的二维码**」。
-4. **轮询自检**：每 5 秒重读 bindings 文件，直到出现 wechat 通道 `status: "bound"`（最长 3 分钟）→ 检测到 → 让用户在微信发「在吗」，你回复即通道打通。
-5. 3 分钟未检测到 → 重新执行 open 刷新二维码再轮询；两轮失败才提示重启 WorkBuddy。
+4. 每 10 秒重读 bindings 文件轮询，出现 wechat/wx + `status: "bound"` → 让用户在微信发「在吗」，你回复即通道打通 → 继续下一步。
+5. 3 分钟未检测到 → 重新执行打开命令刷新二维码再轮询；两轮失败才提示重启 WorkBuddy 再试。
 
-**② 飞书（扫第 2 次码）**
+**② 飞书连接（扫第 2 次码）**
 
-1. **直接尝试调用飞书工具**（读取用户信息）。未连接 → WorkBuddy 自动弹授权卡 → 用户扫码 → 权限自动到位。
+1. **直接尝试调用飞书工具**（如读取用户信息）。
+   - 已连接 → 工具正常返回，继续。
+   - 未连接 → WorkBuddy 自动弹出授权卡片（平台原生行为），二维码/按钮出现在用户屏幕上。
 2. 只说一句：「**请扫屏幕上的飞书授权码**」。
-3. 拿到权限 → **立即继续 Phase 3 建表，不停顿不确认**。
+3. 用户授权完成后工具自动恢复 → 立即验证 → **不停顿直接继续**。
 
-**③ ima（扫第 3 次码）**
+**③ ima 连接（扫第 3 次码）**
 
 1. **直接尝试调用** `get_addable_knowledge_base_list`。未连接 → 自动弹卡 → 用户扫码。
-2. 连上后查「待阅读」库：不存在 → 唯一手动点：「请在手机 ima App 里新建知识库，名字：待阅读（30 秒），建好后它会出现，我自动继续」→ **轮询** `get_addable_knowledge_base_list` 直到出现，自动继续。
+2. 连接后查「待阅读」库：
+   - 存在 → 继续。
+   - 不存在 → **唯一需要用户动手的点**：「请在手机 ima App 里新建一个知识库，名字：待阅读（30 秒）。建好后我会自动检测到」→ 每 10 秒轮询 `get_addable_knowledge_base_list` 直到出现，自动继续，不问用户。
 
-### 禁令
+### ima 建库的补充说明
 
-- 禁止念任何菜单路径（齿轮/+菜单/连接器/设置页字样不得出现在你的回复中）。
-- 禁止问用户"完成了吗/连上了吗"——状态你自己轮询检测。
-- 禁止分步教学（"第一步…第二步…"）。每个动作你先做，做完只留一句话术。
+ima MCP 没有"创建知识库"的 API（只有库内建文件夹/传文件等），「待阅读」库必须手机端手动建一次。这是唯一无法自动化的点，其余全部 AI 完成。
 
 ## Phase 3 — 建个人任务表（AI 全自动，用户零操作）
 
