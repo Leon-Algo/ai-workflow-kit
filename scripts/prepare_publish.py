@@ -51,3 +51,23 @@ for name, meta in SPECS.items():
     print(f'OK {name} -> {dst} (v{meta["version"]})')
 
 sys.exit(0 if ok else 1)
+
+
+# ---- plugins/ 镜像同步（消灭手动维护的副本）----
+import shutil
+PLUGIN_MAP = {
+    'one-click-builder': 'one-click-builder',
+    'group-chat-digest': 'group-chat-digest',
+    'ima-inbox': 'ima-inbox',
+    'feishu-bitable-tasks': 'feishu-bitable-tasks',
+}
+for src_name, dst_name in PLUGIN_MAP.items():
+    src = os.path.join(ROOT, 'skills', src_name, 'SKILL.md')
+    dst_dir = os.path.join(ROOT, 'plugins', dst_name)
+    os.makedirs(dst_dir, exist_ok=True)
+    dst = os.path.join(dst_dir, 'SKILL.md')
+    if os.path.exists(src):
+        shutil.copy2(src, dst)
+        print(f'PLUGIN-SYNC {src_name} -> plugins/{dst_name}/SKILL.md')
+    else:
+        print(f'WARN {src_name}: skills source missing')

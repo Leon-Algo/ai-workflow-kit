@@ -2,6 +2,7 @@
 name: ima-inbox
 description: This skill should be used when the user pastes or forwards links (official-account articles, websites, papers) or says "存/收藏/待阅读". It cleans tracking params, batches links into the user's ima "待阅读" knowledge base silently, and later moves digested items to "已阅" on demand. Default is silent inbox collection — no confirmation prompts, batch summary with counts only.
 agent_created: true
+version: 0.3.3
 ---
 
 # 链接 → ima「待阅读」静默收件箱
@@ -25,18 +26,22 @@ agent_created: true
 3. ⚠️ ima API 无删除：原条目留在「待阅读」，**提示用户在 ima 客户端手动删除**，AI 侧认为已归档
 4. 报告：本次归档 N 条 + 每条 1 行摘要 + 提醒手动清理
 
-## 首次使用初始化（构建 skill 会自动完成）
-1. `get_addable_knowledge_base_list` 列出所有可用知识库
-2. 找「待阅读」库；没有则引导用户在 ima 客户端新建（ima 无法通过 API 建库）
-3. 同样方式找「已阅」库（可选，没有可跳过 Workflow B）
-4. 把两个库的 `knowledge_base_id` 写入用户 `MEMORY.md`：
+## 首次使用初始化（构建 skill 会自动完成，用户零操作）
+1. `get_addable_knowledge_base_list` 列出所有可写入知识库
+2. **优先找现成的「待阅读」库**（部分账号已有）
+3. **没有 → 全自动创建，零用户操作**：每个 ima 账号自带一个默认个人知识库（列表中名称形如"昵称的知识库"的那个）。定位默认库 → 用 `create_knowledge_base_folder` 在其根目录创建文件夹「待阅读」（API 已实测可用，media_id 返回即成功）
+4. 同样方式创建「已阅」文件夹（可选）
+5. **结构约定**：文件夹位于默认个人库内，用 folder_id 区分收件箱/归档，不再依赖多库
+6. 写入用户 `MEMORY.md`：
    ```yaml
    ima_knowledge_bases:
-     inbox: { name: 待阅读, id: ima_kb_xxxxxxxx }
-     archive: { name: 已阅, id: ima_kb_xxxxxxxx }
+     default_library: { name: <默认个人库名>, id: ima_kb_xxxxxxxx }
+     inbox_folder: { name: 待阅读, folder_id: folder_xxxxxxxx }
+     archive_folder: { name: 已阅, folder_id: <或 null> }
+     legacy_ids: { note: "旧版用独立库，迁移账号时用 get_knowledge_list 按 folder_id 过滤" }
    ```
-   后续调用直接引用记忆文件里的 id，不再重复解析。
-   - 注意 ima 历史迁移：老 id 是纯数字（如 `7307581622059904`），新 id 形如 `ima_kb_fNbwp8lB`。id 失效时（报"knowledge base not found"）重新走本初始化流程。
+   后续所有读/写/移操作都基于 `default_library.id + inbox_folder.folder_id` 定位。
+7. ⚠️ ima 无删除/移动删除 API：清理和归档仍需用户在客户端操作（平台限制，如实告知）
 
 ## Known limitations（对用户透明）
 - 只进不出：无删除/跨库移动 API，去重和清理需在 ima 客户端手动做
