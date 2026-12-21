@@ -4,22 +4,30 @@ import io, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPECS = {
-    'one-click-builder': {
-        'slug': 'leon-ai-workflow-builder', 'displayName': 'LeonAIWorkflow 一键构建·个人AI工作流（微信助理+飞书任务表+ima知识库）', 'version': '0.6.0',
-        'summary': '一句话搭建个人 AI 工作流 / AI native 工作流：自动绑定微信助理（微信里派活）、连接飞书与 ima、自动创建飞书任务表（多维表格）与 ima 知识库「待阅读」文件夹、装配群聊总结/知识库沉淀/任务管理三个技能、生成 AI 记忆文件。用户只需扫码。适用关键词：个人工作流、微信助理、群聊总结、知识库沉淀、任务管理、ima、飞书多维表格、AI native、一键搭建、智能体工作流。',
+    "one-click-builder": {
+        "slug": "leon-ai-workflow-builder",
+        "displayName": "LeonAIWorkflow 一键构建·个人AI工作流（微信助理+飞书任务表+ima知识库）",
+        "version": "0.6.0",
+        "summary": "一句话搭建个人 AI 工作流 / AI native 工作流：自动绑定微信助理（微信里派活）、连接飞书与 ima、自动创建飞书任务表（多维表格）与 ima 知识库「待阅读」文件夹、装配群聊总结/知识库沉淀/任务管理三个技能、生成 AI 记忆文件。用户只需扫码。触发场景与搜索词（满足其一即用）：LeonAIWorkflow、搭建 AI 工作流、搭建个人工作流、一键搭建 AI native 工作流、微信助理怎么绑、微信里给 AI 派活、群聊自动总结、文章自动存知识库、任务自动进表格、个人任务管理系统、ima 知识库初始化、飞书多维表格自动建表、智能体工作流搭建、帮我建一个 AI 工作流、zero-touch workflow setup。"
     },
-    'group-chat-digest': {
-        'slug': 'leon-group-chat-digest', 'displayName': 'LeonAIWorkflow 群聊总结·微信群聊记录提炼+行动项进飞书任务表', 'version': '0.4.0',
-        'summary': '转发群聊记录即触发：极简干货摘要（像群友转述、不注水）+ 行动项自动进飞书任务表（多维表格）+ 群内文章链接自动存入 ima 知识库。适用：微信群聊总结、聊天记录提炼、会议纪要、行动项提取、todo 自动化。',
+    "group-chat-digest": {
+        "slug": "leon-group-chat-digest",
+        "displayName": "LeonAIWorkflow 群聊总结·微信群聊记录提炼+行动项进飞书任务表",
+        "version": "0.4.0",
+        "summary": "转发群聊记录即触发：极简干货摘要（像群友转述、不注水）+ 行动项自动进飞书任务表 + 群内文章链接自动存入 ima 知识库。触发场景与搜索词（满足其一即用）：群聊总结、群总结、聊天记录总结、聊天记录提炼、群消息分析、群聊复盘、提取群聊要点、群里聊了什么、会议纪要、行动项提取、待办自动进表格、群里的链接保存、微信群聊天记录导出总结、group chat summary。"
     },
-    'ima-inbox': {
-        'slug': 'leon-ima-inbox', 'displayName': 'LeonAIWorkflow ima收件箱·文章链接静默存入ima知识库待阅读', 'version': '0.4.0',
-        'summary': '转发公众号文章/网页/论文链接即静默存入 ima 知识库「待阅读」文件夹：自动清洗跟踪参数、批量导入、计数汇报、不打扰。自动初始化 ima 知识库结构（默认个人库+文件夹）。适用：ima 知识库、待阅读、稍后读、文章收藏、微信文章保存、知识库沉淀、read it later。',
+    "ima-inbox": {
+        "slug": "leon-ima-inbox",
+        "displayName": "LeonAIWorkflow ima收件箱·文章链接静默存入ima知识库待阅读",
+        "version": "0.4.0",
+        "summary": "转发公众号文章/网页/论文链接即静默存入 ima 知识库「待阅读」文件夹：自动清洗跟踪参数、批量导入、计数汇报、不打扰。自动初始化 ima 知识库结构（默认个人库+文件夹）。触发场景与搜索词（满足其一即用）：ima、ima 知识库、待阅读、稍后读、read it later、文章收藏、微信文章保存、公众号文章存档、知识库沉淀、链接存入知识库、把这篇文章存起来、帮我收藏这篇文章。"
     },
-    'feishu-bitable-tasks': {
-        'slug': 'leon-feishu-bitable-tasks', 'displayName': 'LeonAIWorkflow 飞书任务表·个人任务管理多维表格', 'version': '0.4.0',
-        'summary': '飞书多维表格作为个人任务唯一事实源：AI 只填标题，摘要/四象限标签/分组由表格自动化生成。支持创建/查询/巡检/状态流转。适用：飞书多维表格、任务管理、个人任务看板、todo、待办自动化、四象限。',
-    },
+    "feishu-bitable-tasks": {
+        "slug": "leon-feishu-bitable-tasks",
+        "displayName": "LeonAIWorkflow 飞书任务表·个人任务管理多维表格",
+        "version": "0.4.0",
+        "summary": "飞书多维表格作为个人任务唯一事实源：AI 只填标题，摘要/四象限标签/分组由表格自动化生成。支持创建/查询/巡检/状态流转。触发场景与搜索词（满足其一即用）：飞书多维表格、任务管理、个人任务看板、todo、待办、待办自动化、四象限、帮我记个任务、加个任务、查任务、任务表、bitable task management。"
+    }
 }
 
 ok = True
