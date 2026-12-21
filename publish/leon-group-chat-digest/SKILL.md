@@ -3,9 +3,9 @@ name: group-chat-digest
 description: This skill should be used when the user forwards WeChat/IM group-chat history (inline text or exported transcript files). It produces a blunt, human-sounding digest organized by topic clusters, extracts actionable items into the user's Feishu bitable task table, and archives any readable links into the ima "待阅读" knowledge base.
 agent_created: true
 slug: leon-group-chat-digest
-displayName: LeonAIWorkflow 群聊总结
-version: 0.3.2
-summary: 转发群聊记录即触发：极简干货摘要 + 行动项自动进飞书任务表 + 群内链接自动存入 ima 知识库。
+displayName: LeonAIWorkflow 群聊总结·微信群聊记录提炼+行动项进飞书任务表
+version: 0.4.0
+summary: 转发群聊记录即触发：极简干货摘要（像群友转述、不注水）+ 行动项自动进飞书任务表（多维表格）+ 群内文章链接自动存入 ima 知识库。适用：微信群聊总结、聊天记录提炼、会议纪要、行动项提取、todo 自动化。
 license: MIT
 ---
 

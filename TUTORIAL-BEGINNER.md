@@ -20,9 +20,9 @@
 
 不需要下载任何东西。直接在 WorkBuddy 的聊天输入框里，**复制粘贴这句话**，然后回车发送：
 
-> 帮我搭建 LeonAIWorkflow 工作流
+> 帮我找一个叫 LeonAIWorkflow 的技能，安装后帮我搭建个人 AI 工作流
 
-WorkBuddy 会自己去 SkillHub 找到技能包、拉取套件并开始构建。（如果它说找不到，再补一句"从 SkillHub 安装 LeonAIWorkflow"即可。）
+WorkBuddy 会自动去技能市场找到它、安装并开始构建。（如果它反问"LeonAIWorkflow 是什么"，就回它：「在技能市场搜 LeonAIWorkflow，安装后执行」。）
 
 ✅ **检查点**：WorkBuddy 回复"套件已就绪，接下来 3 步扫码，预计 8 分钟"之类的话，说明它拿到东西了。
 

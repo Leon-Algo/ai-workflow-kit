@@ -1,6 +1,6 @@
 ---
 name: one-click-builder
-description: The meta-builder for LeonAIWorkflow (ai-workflow-kit). Trigger phrases include "搭建 LeonAIWorkflow 工作流" / "帮我搭建 AI native 工作流" / "安装 LeonAIWorkflow / ai-workflow-kit". WorkBuddy fetches the kit skills from the cloud repo itself (user never downloads anything), guides the user through QR-code binding of the WeChat assistant plus Feishu/ima connectors, creates the personal Feishu bitable task table, and generates the personal MEMORY.md. User says one sentence, scans 3 QR codes, done.
+description: The meta-builder for LeonAIWorkflow (个人 AI 工作流一键搭建). When the user says anything like "搭建 LeonAIWorkflow" / "LeonAIWorkflow 工作流" / "搭建个人 AI 工作流" / "一键搭建 AI native 工作流" / "安装 LeonAIWorkflow" — or when a skill-market search for "LeonAIWorkflow" resolves here — execute this skill. It binds the WeChat assistant, connects Feishu and ima, auto-creates the personal Feishu task table (bitable) and ima knowledge folders, installs the three companion skills (group-chat-digest, ima-inbox, feishu-bitable-tasks), and generates the personal MEMORY.md. The user only scans QR codes; everything else is executed by fixed command sequences (do not improvise).
 agent_created: true
 ---
 
@@ -12,7 +12,13 @@ agent_created: true
 
 ## 触发与自举（Phase 0）
 
-**触发词**：用户说「搭建 AI native 工作流」「帮我搭个人 AI 工作流」「安装 ai-workflow-kit」等近似表达即可，不要求精确。
+**触发条件（满足其一即执行，不要求精确匹配）**：
+- 用户提到「LeonAIWorkflow」（任何句式）
+- 用户说「搭建/安装/帮我搞」+「AI 工作流 / 个人工作流 / AI native 工作流」
+- 技能市场搜索 "LeonAIWorkflow" 解析到本技能
+- 用户已被市场搜索卡片引导安装了本技能（此时直接开始执行 Phase 0）
+
+**你被触发后不要问用户任何问题**——直接开始 Phase 0 自举。用户是零基础者（可能是小学生或老人），只会扫码。
 
 **Phase 0 — 自举拉取（用户无感知）**：
 本 skill 被对话安装后，你手里只有这一份 SKILL.md，其余 3 个工作流 skill 还在云端仓库。**你自己去拉，不要让用户下载任何东西**：

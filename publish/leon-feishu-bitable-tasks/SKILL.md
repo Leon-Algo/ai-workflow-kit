@@ -3,9 +3,9 @@ name: feishu-bitable-tasks
 description: This skill should be used when the AI needs to create/update/query tasks in the user's Feishu bitable task table (AI 任务表) — triggered by group-chat digests extracting action items, by direct commands like "加个任务/查任务/完成任务", or by scheduled reviews. AI fills ONLY title and description; other fields stay default.
 agent_created: true
 slug: leon-feishu-bitable-tasks
-displayName: LeonAIWorkflow 飞书任务表
-version: 0.3.2
-summary: 飞书多维表格作为个人任务唯一事实源：AI 只填标题和描述，支持创建/查询/巡检/状态流转。
+displayName: LeonAIWorkflow 飞书任务表·个人任务管理多维表格
+version: 0.4.0
+summary: 飞书多维表格作为个人任务唯一事实源：AI 只填标题，摘要/四象限标签/分组由表格自动化生成。支持创建/查询/巡检/状态流转。适用：飞书多维表格、任务管理、个人任务看板、todo、待办自动化、四象限。
 license: MIT
 ---
 

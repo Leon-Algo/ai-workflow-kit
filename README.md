@@ -42,7 +42,11 @@ essays/
 
 **② 在 WorkBuddy 对话框里说这句咒语**（复制粘贴即可）：
 
-> 帮我搭建 LeonAIWorkflow 工作流
+> 帮我找一个叫 LeonAIWorkflow 的技能，安装后帮我搭建个人 AI 工作流
+
+**为什么这么长？**前半句「找一个叫 XX 的技能」是 WorkBuddy 官方的技能发现触发语（命中内置 find-skills 流程，任何模型都认识）；后半句给精确品牌名。实测短咒语「帮我搭建 LeonAIWorkflow 工作流」在弱模型（如混元 4 Flash）上会触发反问，此版本在强/弱模型上均稳定。
+
+**如果 WorkBuddy 还是反问**（极少数模型）：直接回它：「在技能市场搜 LeonAIWorkflow，安装 leon-ai-workflow-builder，然后执行」。
 
 **③ 按 WorkBuddy 的引导扫 3 次码**（每弹一个授权卡就扫一下）：
 - **微信助理**：微信扫码（之后微信就是你派活的日常入口）

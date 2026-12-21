@@ -2,10 +2,10 @@
 name: ima-inbox
 description: This skill should be used when the user pastes or forwards links (official-account articles, websites, papers) or says "存/收藏/待阅读". It cleans tracking params, batches links into the user's ima "待阅读" knowledge base silently, and later moves digested items to "已阅" on demand. Default is silent inbox collection — no confirmation prompts, batch summary with counts only.
 agent_created: true
-version: 0.3.2
+version: 0.4.0
 slug: leon-ima-inbox
-displayName: LeonAIWorkflow ima 收件箱
-summary: 转发公众号文章/网页/论文链接即静默存入 ima「待阅读」：自动清洗跟踪参数、批量导入、计数汇报。
+displayName: LeonAIWorkflow ima收件箱·文章链接静默存入ima知识库待阅读
+summary: 转发公众号文章/网页/论文链接即静默存入 ima 知识库「待阅读」文件夹：自动清洗跟踪参数、批量导入、计数汇报、不打扰。自动初始化 ima 知识库结构（默认个人库+文件夹）。适用：ima 知识库、待阅读、稍后读、文章收藏、微信文章保存、知识库沉淀、read it later。
 license: MIT
 ---
 
