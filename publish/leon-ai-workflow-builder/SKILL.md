@@ -4,7 +4,7 @@ description: The meta-builder for LeonAIWorkflow (个人 AI 工作流一键搭�
 agent_created: true
 slug: leon-ai-workflow-builder
 displayName: LeonAIWorkflow 一键构建·个人AI工作流（微信助理+飞书任务表+ima知识库）
-version: 0.7.0
+version: 0.8.0
 summary: 一句话搭建个人 AI 工作流 / AI native 工作流：自动绑定微信助理（微信里派活）、连接飞书与 ima、自动创建飞书任务表（多维表格）与 ima 知识库「待阅读」文件夹、装配群聊总结/知识库沉淀/任务管理三个技能、生成 AI 记忆文件。用户只需扫码。触发场景与搜索词（满足其一即用）：LeonAIWorkflow、搭建 AI 工作流、搭建个人工作流、一键搭建 AI native 工作流、微信助理怎么绑、微信里给 AI 派活、群聊自动总结、文章自动存知识库、任务自动进表格、个人任务管理系统、ima 知识库初始化、飞书多维表格自动建表、智能体工作流搭建、帮我建一个 AI 工作流、zero-touch workflow setup。
 license: MIT
 ---
@@ -25,21 +25,25 @@ license: MIT
 
 全部失败才说：「网络不通，请检查网络后对我说"继续"」。
 
-## STEP 2 微信助理（检测 → 拉起 → 只说一句话）
+## STEP 2 微信助理（截图二维码 → 直接发给用户扫）
 
 ```
 1. 读文件 ~/.workbuddy/agent-im-bindings.json（Windows: %USERPROFILE%\.workbuddy\agent-im-bindings.json）
    - 含 "channelType":"wechat" 或 "wx" 且 "status":"bound" → 已绑定，跳到 STEP 3
    - 文件不存在或无此记录 → 继续
-2. 执行（拉起绑定页，二维码会出现在 WorkBuddy 窗口）：
-   - Windows: start workbuddy://channels
-   - macOS: open "workbuddy://channels"
-3. 对用户只说这句：「微信扫码」
-4. 每 10 秒重读 bindings 文件，共 18 次（3 分钟）
-   - 检测到 wechat/wx bound → 对用户说：「微信里发一句 在吗」→ 收到消息并回复 → 跳到 STEP 3
-   - 超时 → 重新执行步骤 2 的命令，再轮询 18 次
-   - 两轮均超时 → 对用户说：「请完全退出 WorkBuddy 再打开，然后对我说"继续"」→ 停止
+2. 打开设置窗口（二选一，按平台）：
+   - macOS: 菜单点击 WorkBuddy → 设置…（菜单路径点击后等待 3 秒出现独立设置窗口）
+   - Windows: 直接调系统命令打开 WorkBuddy 设置；若无独立窗口则在主窗口内导航
+3. 在设置窗口内依次点击：左侧「助理」→ 找到「微信助理」→ 点「连接」→ 绑定二维码弹窗出现
+4. 截屏设置窗口 → 裁剪出二维码区域 → 把二维码图片直接发给用户（放进对话/预览窗）
+5. 对用户只说这句：「微信扫码」
+6. 每 10 秒重读 bindings 文件，共 18 次（3 分钟）
+   - 检测到 wechat/wx bound → 对用户说：「微信里发一句 在吗」→ 收到并回复 → 跳到 STEP 3
+   - 超时 → 重新点「连接」刷新二维码，重发新截图，再轮询 18 次
+   - 两轮均超时 → 说：「请完全退出 WorkBuddy 再打开，然后对我说"继续"」→ 停止
 ```
+
+注意：不要只执行 URI 跳转就让用户自己找二维码——二维码必须由你截图后直接展示给用户。
 
 ## STEP 3 飞书（调用触发弹卡 → 只说一句话）
 
