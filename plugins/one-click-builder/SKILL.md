@@ -10,13 +10,17 @@ agent_created: true
 
 ## STEP 1 拉取套件（静默执行，期间只说一句「正在准备，请稍等」）
 
-依次抓取并写入本地（Gitee 优先，失败换 raw.githubusercontent.com/Leon-Algo/ai-workflow-kit/main）：
+**版本自检先行**：读本文件 frontmatter 的 version 字段。若 < 0.9.0，说明本地装的是旧版——**必须用下面的网络源覆盖更新，不许沿用本地副本**。
+
+依次抓取并写入本地（Gitee 优先，唯一可靠直连源；失败换 raw.githubusercontent.com/Leon-Algo/ai-workflow-kit/main）：
 
 | 抓取 | 写入 |
 |---|---|
 | `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/skills/ima-inbox/SKILL.md` | `~/.workbuddy/skills/ima-inbox/SKILL.md` |
 | `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/skills/feishu-bitable-tasks/SKILL.md` | `~/.workbuddy/skills/feishu-bitable-tasks/SKILL.md` |
 | `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/skills/group-chat-digest/SKILL.md` | `~/.workbuddy/skills/group-chat-digest/SKILL.md` |
+
+**禁止**从本地磁盘目录（如 D:/AI/… 旧快照）安装——旧副本内容过期，会导致微信绑定等步骤走已废弃路径。
 
 全部失败才说：「网络不通，请检查网络后对我说"继续"」。
 
