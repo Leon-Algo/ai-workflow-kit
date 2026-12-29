@@ -4,10 +4,16 @@ description: This skill should be used when the user forwards WeChat/IM group-ch
 agent_created: true
 slug: leon-group-chat-digest
 displayName: LeonAIWorkflow 群聊总结·微信群聊记录提炼+行动项进飞书任务表
-version: 0.4.1
+version: 0.4.2
 summary: 转发群聊记录即触发：极简干货摘要（像群友转述、不注水）+ 行动项自动进飞书任务表 + 群内文章链接自动存入 ima 知识库。触发场景与搜索词（满足其一即用）：群聊总结、群总结、聊天记录总结、聊天记录提炼、群消息分析、群聊复盘、提取群聊要点、群里聊了什么、会议纪要、行动项提取、待办自动进表格、群里的链接保存、微信群聊天记录导出总结、group chat summary。
 license: MIT
 ---
+
+
+## 指令判别边界
+
+用户粘贴的内容先判别：是群聊记录（含多名发言者/时间线）→ 走本 skill；是单条指令（"加个任务""总结这篇"）→ 按对应 skill 处理，不跑群聊总结流程。
+
 
 # 群聊总结 → 摘要 + 行动项入表 + 顺手入库
 

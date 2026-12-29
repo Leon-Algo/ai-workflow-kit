@@ -2,12 +2,23 @@
 name: ima-inbox
 description: This skill should be used when the user pastes or forwards links (official-account articles, websites, papers) or says "存/收藏/待阅读". It cleans tracking params, batches links into the user's ima "待阅读" knowledge base silently, and later moves digested items to "已阅" on demand. Default is silent inbox collection — no confirmation prompts, batch summary with counts only.
 agent_created: true
-version: 0.4.1
+version: 0.4.2
 slug: leon-ima-inbox
 displayName: LeonAIWorkflow ima收件箱·文章链接静默存入ima知识库待阅读
 summary: 转发公众号文章/网页/论文链接即静默存入 ima 知识库「待阅读」文件夹：自动清洗跟踪参数、批量导入、计数汇报、不打扰。自动初始化 ima 知识库结构（默认个人库+文件夹）。触发场景与搜索词（满足其一即用）：ima、ima 知识库、待阅读、稍后读、read it later、文章收藏、微信文章保存、公众号文章存档、知识库沉淀、链接存入知识库、把这篇文章存起来、帮我收藏这篇文章。
 license: MIT
 ---
+
+
+## 指令判别边界（防止与微信助理指令混淆）
+
+微信渠道进来的消息分两类，先判别再行动：
+- **内容类**（转发的一篇文章/链接/一段分享文本）→ 走本 skill 入库流程
+- **指令类**（用户对 AI 说的话：如"加个任务 xx""归档已阅""总结一下"）→ 这不是入库材料，按对应 skill 处理，绝不当作文章存库
+- 判别标准：消息含可打开的 URL 或明确的分享内容 → 内容类；是祈使句/问句/对 AI 的要求 → 指令类
+- 两可时（如用户把链接和"帮我总结这篇"一起发）→ 既入库又执行指令，入库静默进行
+- **特别防混淆**：涉及"微信公众号"字样的管理类请求（如"帮我发公众号""公众号后台"）是指令，与 ima 入库无关，禁止误存
+
 
 # 链接 → ima「待阅读」静默收件箱
 

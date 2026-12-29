@@ -4,6 +4,12 @@ description: This skill should be used when the user forwards WeChat/IM group-ch
 agent_created: true
 ---
 
+
+## 指令判别边界
+
+用户粘贴的内容先判别：是群聊记录（含多名发言者/时间线）→ 走本 skill；是单条指令（"加个任务""总结这篇"）→ 按对应 skill 处理，不跑群聊总结流程。
+
+
 # 群聊总结 → 摘要 + 行动项入表 + 顺手入库
 
 ## Overview
