@@ -4,7 +4,7 @@ description: The meta-builder for LeonAIWorkflow (个人 AI 工作流一键搭�
 agent_created: true
 slug: leon-ai-workflow-builder
 displayName: LeonAIWorkflow 一键构建·个人AI工作流（微信助理+飞书任务表+ima知识库）
-version: 1.1.1
+version: 1.1.2
 summary: 一句话搭建个人 AI 工作流 / AI native 工作流：自动绑定微信助理（微信里派活）、连接飞书与 ima、自动创建飞书任务表（多维表格）与 ima 知识库「待阅读」文件夹、装配群聊总结/知识库沉淀/任务管理三个技能、生成 AI 记忆文件。用户只需扫码。触发场景与搜索词（满足其一即用）：LeonAIWorkflow、搭建 AI 工作流、搭建个人工作流、一键搭建 AI native 工作流、微信助理怎么绑、微信里给 AI 派活、群聊自动总结、文章自动存知识库、任务自动进表格、个人任务管理系统、ima 知识库初始化、飞书多维表格自动建表、智能体工作流搭建、帮我建一个 AI 工作流、zero-touch workflow setup。
 license: MIT
 ---
@@ -29,31 +29,25 @@ license: MIT
 
 全部失败才说：「网络不通，请检查网络后对我说"继续"」。
 
-## STEP 2 微信助理（分层主动唤起：链接直点 → 话术 → 最后才电脑控制）
+## STEP 2 微信助理（主动拉起 + 文件证据防幻觉）
 
-**原则：永远主动把"最接近一步之遥的东西"递到用户面前，逐层升级，绝不一开始就放弃，也绝不直接上重工具。**
+**硬规则：绑定状态只有一个事实来源——`agent-im-bindings.json` 文件。你回复"已绑定/绑定成功"之前，必须先读到文件里 wechat/wx + "status":"bound" 的记录并在心里引用它。没有读到就不许说成功——猜测/假装/默认成功 = 严重错误。**
 
 ```
-1. 检测已绑定：读 ~/.workbuddy/agent-im-bindings.json（Windows: %USERPROFILE%\.workbuddy\agent-im-bindings.json）
+1. 读 ~/.workbuddy/agent-im-bindings.json（Windows: %USERPROFILE%\.workbuddy\agent-im-bindings.json）
    - 含 "channelType":"wechat" 或 "wx" 且 "status":"bound" → 已绑定，跳到 STEP 3
-2. 【第 1 层·主动拉起（默认）】AI 自己执行系统命令拉起绑定页：
-   - Windows: `start workbuddy://channels`（或 PowerShell `Start-Process "workbuddy://channels"`）
-   - macOS: `open "workbuddy://channels"`
-   同时回复里附可点击链接兜底：「[点此打开微信助理绑定](workbuddy://channels)，打开后点「连接」，微信扫二维码。」
-   （命令 + 链接双保险：命令生效则页面自动弹出；链接生效则用户点一下即可）
-3. 每 10 秒重读 bindings 文件轮询，共 18 次（3 分钟）：
-   - 出现 wechat/wx + status:"bound" → 说：「微信里发一句 在吗」→ 收到并回复 → 跳到 STEP 3
-   - 用户说"点了没反应/页面没跳" → 升级到第 4 步
-4. 【第 2 层·菜单话术（链接失效时）】只说一句：
-   「请点 WorkBuddy 左侧栏的 齿轮⚙（设置）→ 助理 → 微信助理 → 连接，微信扫二维码。」
-   继续轮询 18 次；用户点错或卡住 → 让他描述看到的界面，每次只指下一步
-5. 【第 3 层·电脑控制（仅当用户明确说自己不会点/点不了，才启用）】
-   用电脑控制打开设置窗口并代点「助理 → 微信助理 → 连接」，截二维码发给用户。
-   这是最后手段：慢且抢占电脑，前两层够用就不碰。
-6. 全部路径 6 分钟仍无绑定 → 说：「请完全退出 WorkBuddy 再打开，对我说"继续"」→ 停止
+   - 文件不存在或无此记录 = 未绑定，继续
+2. 【主动拉起】AI 自己执行系统命令：
+   - Windows: start workbuddy://channels（或 PowerShell Start-Process "workbuddy://channels"）
+   - macOS: open "workbuddy://channels"
+   然后对用户说：「绑定窗口已为你拉起。如果没弹出来，请点 WorkBuddy 左侧栏的 齿轮⚙（设置）→ 助理 → 微信助理 → 连接，微信扫二维码。」
+   ⚠️ 禁止在回复里放 workbuddy:// 链接（markdown 会过滤自定义协议，点击会变成新建会话——实测踩坑）
+3. 每 10 秒重读 bindings 文件，共 18 次（3 分钟）：
+   - 读到 wechat/wx + status:"bound" → 说：「微信里发一句 在吗」→ 收到并回复 → 跳到 STEP 3
+   - 用户问"绑定了吗" → 必须先重读文件再回答，禁止凭印象
+   - 3 分钟超时 → 说：「二维码可能过期，请在设置里点"连接"刷新再扫」→ 再轮询 18 次
+   - 两轮超时 → 说：「请完全退出 WorkBuddy 再打开，对我说"继续"」→ 停止
 ```
-
-**判断用户在哪一层**：默认从第 1 层开始；只有用户反馈"点了没反应"才升级下一层，不要跳层。
 
 ## STEP 3 飞书（调用触发弹卡 → 只说一句话）
 ## STEP 3 飞书（调用触发弹卡 → 只说一句话）
