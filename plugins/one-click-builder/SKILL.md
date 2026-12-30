@@ -19,30 +19,34 @@ agent_created: true
 | `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/skills/ima-inbox/SKILL.md` | `~/.workbuddy/skills/ima-inbox/SKILL.md` |
 | `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/skills/feishu-bitable-tasks/SKILL.md` | `~/.workbuddy/skills/feishu-bitable-tasks/SKILL.md` |
 | `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/skills/group-chat-digest/SKILL.md` | `~/.workbuddy/skills/group-chat-digest/SKILL.md` |
+| `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/scripts/wechat_bind_helper.py` | `~/.workbuddy/scripts/wechat_bind_helper.py` |
 
 **禁止**从本地磁盘目录（如 D:/AI/… 旧快照）安装——旧副本内容过期，会导致微信绑定等步骤走已废弃路径。
 
 全部失败才说：「网络不通，请检查网络后对我说"继续"」。
 
-## STEP 2 微信助理（主动拉起 + 文件证据防幻觉）
+## STEP 2 微信助理（固定脚本执行，非提示词判断）
 
-**硬规则：绑定状态只有一个事实来源——`agent-im-bindings.json` 文件。你回复"已绑定/绑定成功"之前，必须先读到文件里 wechat/wx + "status":"bound" 的记录并在心里引用它。没有读到就不许说成功——猜测/假装/默认成功 = 严重错误。**
+**硬规则：绑定状态唯一事实来源 = `wechat_bind_helper.py` 脚本的 JSON 输出。回复"已绑定"前必须先跑脚本、引用其输出。禁止凭印象判断。**
+
+脚本位置：套件内 `scripts/wechat_bind_helper.py`（STEP 1 拉取套件时一并下载到 `~/.workbuddy/scripts/wechat_bind_helper.py`）。
 
 ```
-1. 读 ~/.workbuddy/agent-im-bindings.json（Windows: %USERPROFILE%\.workbuddy\agent-im-bindings.json）
-   - 含 "channelType":"wechat" 或 "wx" 且 "status":"bound" → 已绑定，跳到 STEP 3
-   - 文件不存在或无此记录 = 未绑定，继续
-2. 【主动拉起】AI 自己执行系统命令：
-   - Windows: start workbuddy://channels（或 PowerShell Start-Process "workbuddy://channels"）
-   - macOS: open "workbuddy://channels"
-   然后对用户说：「绑定窗口已为你拉起。如果没弹出来，请点 WorkBuddy 左侧栏的 齿轮⚙（设置）→ 助理 → 微信助理 → 连接，微信扫二维码。」
-   ⚠️ 禁止在回复里放 workbuddy:// 链接（markdown 会过滤自定义协议，点击会变成新建会话——实测踩坑）
-3. 每 10 秒重读 bindings 文件，共 18 次（3 分钟）：
-   - 读到 wechat/wx + status:"bound" → 说：「微信里发一句 在吗」→ 收到并回复 → 跳到 STEP 3
-   - 用户问"绑定了吗" → 必须先重读文件再回答，禁止凭印象
-   - 3 分钟超时 → 说：「二维码可能过期，请在设置里点"连接"刷新再扫」→ 再轮询 18 次
-   - 两轮超时 → 说：「请完全退出 WorkBuddy 再打开，对我说"继续"」→ 停止
+1. 运行: python3 <脚本路径> check
+   - {"status":"bound"} → 已绑定，跳到 STEP 3
+   - {"status":"unbound"} → 继续
+2. 运行: python3 <脚本路径> launch
+   - 脚本自动：拉起绑定页（Windows: start / macOS: open workbuddy://channels）→ 轮询 18 次×10 秒（3 分钟）→ 输出结果
+   - 对用户说一句：「绑定窗口已拉起，请在微信里扫屏幕上的二维码」
+   - 脚本运行期间你等待其完成（可能最长 3 分钟），不要提前下结论
+3. 看脚本输出：
+   - {"status":"bound"} → 对用户说：「微信里发一句 在吗」→ 收到并回复 → 跳到 STEP 3
+   - {"status":"timeout"} → 再运行一次 launch（二维码自动刷新）→ 再等 3 分钟
+   - 两轮 timeout → 说：「请完全退出 WorkBuddy 再打开，对我说"继续"」→ 停止
+   - {"status":"launch_failed"} → 用第 2 层话术兜底：「请点 WorkBuddy 左侧栏齿轮⚙（设置）→ 助理 → 微信助理 → 连接，微信扫二维码」→ 继续轮询 check
 ```
+
+**为什么用脚本**：绑定检测/拉起/轮询是确定性逻辑，脚本 100% 按固定逻辑执行；AI 只负责调用和转述结果，不再自行判断——消除之前"轮询跳过/凭印象说成功"的全部漂移源。Windows 上用 `python` 代替 `python3`。
 
 ## STEP 3 飞书（调用触发弹卡 → 只说一句话）
 ## STEP 3 飞书（调用触发弹卡 → 只说一句话）
