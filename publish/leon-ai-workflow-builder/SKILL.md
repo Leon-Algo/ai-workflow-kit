@@ -1,11 +1,11 @@
 ---
 name: one-click-builder
-description: The meta-builder for LeonAIWorkflow (个人 AI 工作流一键搭建). When the user says anything like "查找并搭建 LeonAIWorkflow" / "LeonAIWorkflow 工作流" / "搭建个人 AI 工作流" / "一键搭建 AI native 工作流" / "安装 LeonAIWorkflow" — or when a skill-market search for "LeonAIWorkflow" resolves here — execute this skill. It binds the WeChat assistant, connects Tencent Docs and ima, auto-creates the personal Tencent Docs smartsheet task table (with Feishu bitable fallback) and ima knowledge folders, installs the companion skills (group-chat-digest, ima-inbox, tencent-smartsheet-tasks, feishu-bitable-tasks), and generates the personal MEMORY.md. The user only scans QR codes; everything else is executed by fixed command sequences (do not improvise).
+version: 0.8.0
+description: The meta-builder for LeonAIWorkflow (个人 AI 工作流一键搭建). When the user says anything like "查找并搭建 LeonAIWorkflow" / "LeonAIWorkflow 工作流" / "搭建个人 AI 工作流" / "一键搭建 AI native 工作流" / "安装 LeonAIWorkflow" — or when a skill-market search for "LeonAIWorkflow" resolves here — execute this skill. It binds the WeChat assistant, connects Tencent Docs and ima, auto-creates the personal Tencent Docs smartsheet workspace (任务表+灵感收集+习惯打卡+学习成长+驾驶舱, 1:1 replica) and ima knowledge folders, installs the companion skills (group-chat-digest, ima-inbox, tencent-smartsheet-tasks), and generates the personal MEMORY.md. The user only scans QR codes; everything else is executed by fixed command sequences (do not improvise).
 agent_created: true
 slug: leon-ai-workflow-builder
 displayName: LeonAIWorkflow 一键构建·个人AI工作流（微信助理+任务表+ima知识库）
-version: 0.7.0
-summary: 一句话搭建个人 AI 工作流 / AI native 工作流：自动绑定微信助理（微信里派活）、连接腾讯文档与 ima、自动创建腾讯文档智能表格任务表（飞书兜底）与 ima 知识库「待阅读」文件夹、装配群聊总结/知识库沉淀/任务管理等技能、生成 AI 记忆文件。用户只需微信扫码。触发场景与搜索词（满足其一即用）：LeonAIWorkflow、搭建 AI 工作流、搭建个人工作流、一键搭建 AI native 工作流、微信助理怎么绑、微信里给 AI 派活、群聊自动总结、文章自动存知识库、任务自动进表格、个人任务管理系统、ima 知识库初始化、腾讯文档智能表格、智能体工作流搭建、帮我建一个 AI 工作流、zero-touch workflow setup。
+summary: 一句话搭建个人 AI 工作流 / AI native 工作流：自动绑定微信助理（微信里派活）、连接腾讯文档与 ima、自动创建腾讯文档智能表格工作区（任务表+灵感收集+习惯打卡+学习成长+驾驶舱，1:1 复刻）、装配群聊总结/知识库沉淀/任务管理等技能、生成 AI 记忆文件。用户只需微信扫码。触发场景与搜索词（满足其一即用）：LeonAIWorkflow、搭建 AI 工作流、搭建个人工作流、一键搭建 AI native 工作流、微信助理怎么绑、微信里给 AI 派活、群聊自动总结、文章自动存知识库、任务自动进表格、个人任务管理系统、ima 知识库初始化、腾讯文档智能表格、智能体工作流搭建、帮我建一个 AI 工作流、zero-touch workflow setup。
 license: MIT
 ---
 
@@ -23,7 +23,6 @@ license: MIT
 |---|---|
 | `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/skills/ima-inbox/SKILL.md` | `~/.workbuddy/skills/ima-inbox/SKILL.md` |
 | `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/skills/tencent-smartsheet-tasks/SKILL.md` | `~/.workbuddy/skills/tencent-smartsheet-tasks/SKILL.md` |
-| `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/skills/feishu-bitable-tasks/SKILL.md` | `~/.workbuddy/skills/feishu-bitable-tasks/SKILL.md` |
 | `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/skills/group-chat-digest/SKILL.md` | `~/.workbuddy/skills/group-chat-digest/SKILL.md` |
 | `https://gitee.com/li_jian-Lee/ai-workflow-kit/raw/main/scripts/wechat_bind_helper.py` | `~/.workbuddy/scripts/wechat_bind_helper.py` |
 
@@ -72,7 +71,7 @@ license: MIT
    - 报未连接/未授权 → 平台自动弹出授权卡片
 2. 对用户只说这句：「微信扫码」
 3. 用户授权后原调用自动恢复成功 → 跳到 STEP 4
-4. 用户拒绝 → 尝试飞书路径（旧版 STEP 3）→ 都拒绝才说：「已跳过，任务表功能不可用」→ 跳到 STEP 4
+4. 用户拒绝 → 说：「已跳过腾讯文档，任务表功能不可用」→ 跳到 STEP 4
 ```
 
 ## STEP 4 ima（调用触发弹卡 → 自动建文件夹）
@@ -86,9 +85,9 @@ license: MIT
 4. create_knowledge_base_folder(knowledge_base_id=<默认库id>, name="已阅") → 记下 media_id（失败不阻塞）
 ```
 
-## STEP 5 任务表（腾讯文档智能表格，全自动）
+## STEP 5 任务表（腾讯文档智能表格，全自动，唯一路径）
 
-**主路径 = 腾讯文档（v2.0）；飞书模板（BhHSbA12wa1X3fsXQjVcjVhVnWf）保留为兜底，仅在腾讯文档 connector 不可用或写入校验失败时使用。**
+**v2.1 起全面统一腾讯生态，飞书路径已移除。**
 
 ```
 1. python3 tencentdocs.py tdoc_init → READY 继续；ERROR → 对用户说：「微信扫码」→ 弹授权卡后重试
@@ -102,27 +101,36 @@ license: MIT
    - 清单 singleSelect：灵感捕获3/待办事项4/想法5/杂项7
    - 日期 dateTime
    - 负责人 text
-6. smartsheet.add_view {"view_title":"四象限看板","view_type":"kanban"}
-7. smartsheet.update_view {"patch_json":"{\"title\":\"全部任务\"}"}（默认视图改名）
-8. 删除自动生成的空表（list_tables 找非「任务表」的 → delete_table）
-9. 写入验收（铁律，腾讯 MCP 曾有值静默丢失 bug）：
+   - 任务描述 text / 任务清单 text / 任务资料 attachment / 任务完成状态 checkbox
+   - 任务标签 singleSelect：🔥 重要紧急1/📌 重要不紧急4/🤣 紧急不重要2/👇 不重要不紧急7
+   - 自定义分组 singleSelect：学习3/工作4/开发5/写作1/娱乐6/社交2/日常小事7/生活要事4
+   - 截止时间 dateTime / 更新时间 dateTime / 创建时间 dateTime / 任务已耗时 text
+6. 建附加表（复用同一 file_id）：
+   - 灵感与想法收集：首列改「我的想法」；+ 感悟与灵感总结 text / 回链 text /
+     标签 singleSelect（灵感3/读书笔记2/感恩一刻3/Todo2/感悟5/无匹配类别1）/ 附件 attachment / 创建时间 dateTime；
+     add_view {"view_title":"灵感看板","view_type":"kanban"}
+   - 个人习惯打卡：首列改「日期」dateTime；+ 早睡早起/健康饮食/每天锻炼/每天读书 checkbox
+   - 个人学习成长：首列改「个人目标」text；+ 类型 singleSelect（职场3/硬实力3/软实力2/身体健康5/其他2）/
+     进展 singleSelect（未开始3/进行中2/已完成3）/ 开始日期 dateTime / 结束日期 dateTime /
+     是否满意 checkbox / 总结 text
+7. smartsheet.add_view {"view_title":"四象限看板","view_type":"kanban"}（任务表）；默认视图改「全部任务」：
+   update_view {"patch_json":"{\"title\":\"全部任务\"}"}
+8. 删除自动生成的空表（list_tables 找非上述 4 表的 → delete_table）
+9. 建驾驶舱 smartsheet.create_dashboard_from_plan {"dashboard_name":"个人任务仪表盘"}：
+   9 组件（真实 fieldId/optionId 先 list_fields 获取，禁用占位符）——
+   任务概览柱状图(T1 COLUMN 分类轴任务标签) / 任务总数·未完成(筛选完成状态=false)·重要紧急(筛选任务标签=🔥重要紧急) 3 张 T3 数字卡 /
+   紧急程度饼图(T1 PIE) / 分组进度(T1 COLUMN 分类轴自定义分组) / 任务明细(T2 分组任务标签) /
+   习惯打卡概览(T2 绑打卡表) / 灵感收集概览(T2 绑灵感表)；positions 用 12 列网格布局
+10. 写入验收（铁律，腾讯 MCP 曾有值静默丢失 bug）：
    add_records 建测试行 → get_content 回读 → 标题值真实出现才算成功 → delete_records 删测试行
-   回读为空 → 重试 1 次 → 仍失败 → 回退飞书模板路径（STEP 5-旧）并如实告知用户
-10. 对用户说：「任务表已建好：<url>」
-11. MEMORY.md 登记（替换原 feishu_bitable 段）：
+   回读为空 → 重试 1 次 → 仍失败 → 如实告知用户「写入通道暂不可用，表格已建好可手动用」，停止本步（勿谎报成功）
+11. 对用户说：「任务表已建好：<url>」
+12. MEMORY.md 登记：
 tencent_smartsheet:
   file_id: <file_id>
-  sheet_id: <sheet_id>
   url: <url>
-  rule: 只填标题必填；四象限/清单由 AI 分类写入；写入后必须 get_content 回读校验
-```
-
-## STEP 5-旧 飞书兜底（仅腾讯路径失败时执行）
-
-```
-1. lark-cli drive +copy --token BhHSbA12wa1X3fsXQjVcjVhVnWf --type bitable --name "我的 AI 任务表" --folder-token my_space --as user
-2. lark-cli base +table-list → 取 table_id；record-batch-create 写测试行 → 10 秒后读回验证 → 删除
-3. MEMORY.md 登记走 feishu_bitable 段（字段同旧版）
+  tables: { tasks: <sheet_id>, ideas: <sheet_id>, habits: <sheet_id>, growth: <sheet_id>, dashboard: <dashboard_id> }
+  rule: 只填标题必填；四象限/任务标签/清单由 AI 分类写入；写入后必须 get_content 回读校验
 ```
 
 ## STEP 6 记忆文件（写入 ~/.workbuddy/MEMORY.md，追加）
@@ -133,16 +141,11 @@ ima:
   default_library: { name: <默认库名>, id: <库id> }
   inbox_folder: { name: 待阅读, folder_id: <media_id> }
   archive_folder: { name: 已阅, folder_id: <media_id 或 null> }
-feishu_bitable:
-  app_token: <app_token>
-  table_id: <table_id>
-  table_name: 我的 AI 任务表
-  rule: 新建任务只填「任务标题」，摘要/标签/分组由表格自动化生成
 tencent_smartsheet:
   file_id: <file_id>
-  sheet_id: <sheet_id>
   url: <url>
-  rule: 只填标题必填；四象限/清单由 AI 分类写入；写入后必须 get_content 回读校验
+  tables: { tasks: <sheet_id>, ideas: <sheet_id>, habits: <sheet_id>, growth: <sheet_id>, dashboard: <dashboard_id> }
+  rule: 只填标题必填；四象限/任务标签/清单由 AI 分类写入；写入后必须 get_content 回读校验
 habits:
   - 日常入口=微信
   - 转发链接=静默存待阅读；转发群聊=总结+行动项入表；「加个任务 xx」=只填标题入表

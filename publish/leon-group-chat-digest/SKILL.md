@@ -3,9 +3,9 @@ name: group-chat-digest
 description: This skill should be used when the user forwards WeChat/IM group-chat history (inline text or exported transcript files). It produces a blunt, human-sounding digest organized by topic clusters, extracts actionable items into the user's Feishu bitable task table, and archives any readable links into the ima "待阅读" knowledge base.
 agent_created: true
 slug: leon-group-chat-digest
-displayName: LeonAIWorkflow 群聊总结·微信群聊记录提炼+行动项进飞书任务表
-version: 0.4.0
-summary: 转发群聊记录即触发：极简干货摘要（像群友转述、不注水）+ 行动项自动进飞书任务表 + 群内文章链接自动存入 ima 知识库。触发场景与搜索词（满足其一即用）：群聊总结、群总结、聊天记录总结、聊天记录提炼、群消息分析、群聊复盘、提取群聊要点、群里聊了什么、会议纪要、行动项提取、待办自动进表格、群里的链接保存、微信群聊天记录导出总结、group chat summary。
+displayName: LeonAIWorkflow 群聊总结·微信群聊记录提炼+行动项进腾讯文档任务表
+version: 0.4.1
+summary: 转发群聊记录即触发：极简干货摘要（像群友转述、不注水）+ 行动项自动进腾讯文档智能表格任务表 + 群内文章链接自动存入 ima 知识库。触发场景与搜索词（满足其一即用）：群聊总结、群总结、聊天记录总结、聊天记录提炼、群消息分析、群聊复盘、提取群聊要点、群里聊了什么、会议纪要、行动项提取、待办自动进表格、群里的链接保存、微信群聊天记录导出总结、group chat summary。
 license: MIT
 ---
 
@@ -20,7 +20,7 @@ license: MIT
 ## Overview
 用户把群聊记录转发过来 = 不想自己看。这个 skill 做三件事，一次交付：
 1. **总结**：极简、直白、像群友转述的干货摘要（不是 AI 八股）。
-2. **行动项入表**：摘要里所有"谁要做什么"提取成任务，写入飞书多维表格（见 `feishu-bitable-tasks` skill）。
+2. **行动项入表**：摘要里所有"谁要做什么"提取成任务，写入腾讯文档智能表格任务表（见 `tencent-smartsheet-tasks` skill）。
 3. **顺手入库**：群里出现的可读链接按清洗规则存进 ima「待阅读」（见 `ima-inbox` skill）。
 
 ## Workflow
@@ -41,7 +41,7 @@ license: MIT
 - 会上/群里形成共识要做的事（"我们得""下次要""回头把"）
 - 对用户自己有明确可行动的下一步
 
-每个行动项调用 `feishu-bitable-tasks` skill 创建任务：**只填标题和描述**。描述里写明：来源群名、原话摘要、涉及的人。
+每个行动项调用 `tencent-smartsheet-tasks` skill 创建任务：**只填标题和描述**。描述里写明：来源群名、原话摘要、涉及的人。
 
 ### Step 4 — 顺手入库
 群内可读链接（公众号/X/小红书/论文）按 `ima-inbox` skill 的清洗规则批量导入「待阅读」。视频号/断链/纯图片跳过。

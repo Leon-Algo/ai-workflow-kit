@@ -7,14 +7,14 @@ SPECS = {
     "one-click-builder": {
         "slug": "leon-ai-workflow-builder",
         "displayName": "LeonAIWorkflow 一键构建·个人AI工作流（微信助理+任务表+ima知识库）",
-        "version": "0.7.0",
-        "summary": "一句话搭建个人 AI 工作流 / AI native 工作流：自动绑定微信助理（微信里派活）、连接腾讯文档与 ima、自动创建腾讯文档智能表格任务表（飞书兜底）与 ima 知识库「待阅读」文件夹、装配群聊总结/知识库沉淀/任务管理等技能、生成 AI 记忆文件。用户只需微信扫码。触发场景与搜索词（满足其一即用）：LeonAIWorkflow、搭建 AI 工作流、搭建个人工作流、一键搭建 AI native 工作流、微信助理怎么绑、微信里给 AI 派活、群聊自动总结、文章自动存知识库、任务自动进表格、个人任务管理系统、ima 知识库初始化、腾讯文档智能表格、智能体工作流搭建、帮我建一个 AI 工作流、zero-touch workflow setup。"
+        "version": "0.8.0",
+        "summary": "一句话搭建个人 AI 工作流 / AI native 工作流：自动绑定微信助理（微信里派活）、连接腾讯文档与 ima、自动创建腾讯文档智能表格工作区（任务表+灵感收集+习惯打卡+学习成长+驾驶舱，1:1 复刻）、装配群聊总结/知识库沉淀/任务管理等技能、生成 AI 记忆文件。用户只需微信扫码。触发场景与搜索词（满足其一即用）：LeonAIWorkflow、搭建 AI 工作流、搭建个人工作流、一键搭建 AI native 工作流、微信助理怎么绑、微信里给 AI 派活、群聊自动总结、文章自动存知识库、任务自动进表格、个人任务管理系统、ima 知识库初始化、腾讯文档智能表格、智能体工作流搭建、帮我建一个 AI 工作流、zero-touch workflow setup。"
     },
     "group-chat-digest": {
         "slug": "leon-group-chat-digest",
-        "displayName": "LeonAIWorkflow 群聊总结·微信群聊记录提炼+行动项进飞书任务表",
-        "version": "0.4.0",
-        "summary": "转发群聊记录即触发：极简干货摘要（像群友转述、不注水）+ 行动项自动进飞书任务表 + 群内文章链接自动存入 ima 知识库。触发场景与搜索词（满足其一即用）：群聊总结、群总结、聊天记录总结、聊天记录提炼、群消息分析、群聊复盘、提取群聊要点、群里聊了什么、会议纪要、行动项提取、待办自动进表格、群里的链接保存、微信群聊天记录导出总结、group chat summary。"
+        "displayName": "LeonAIWorkflow 群聊总结·微信群聊记录提炼+行动项进腾讯文档任务表",
+        "version": "0.4.1",
+        "summary": "转发群聊记录即触发：极简干货摘要（像群友转述、不注水）+ 行动项自动进腾讯文档智能表格任务表 + 群内文章链接自动存入 ima 知识库。触发场景与搜索词（满足其一即用）：群聊总结、群总结、聊天记录总结、聊天记录提炼、群消息分析、群聊复盘、提取群聊要点、群里聊了什么、会议纪要、行动项提取、待办自动进表格、群里的链接保存、微信群聊天记录导出总结、group chat summary。"
     },
     "ima-inbox": {
         "slug": "leon-ima-inbox",
@@ -24,15 +24,15 @@ SPECS = {
     },
     "feishu-bitable-tasks": {
         "slug": "leon-feishu-bitable-tasks",
-        "displayName": "LeonAIWorkflow 飞书任务表·个人任务管理多维表格",
-        "version": "0.4.1",
-        "summary": "飞书多维表格作为个人任务唯一事实源（v2.0 起为腾讯文档主路径的兜底）：AI 只填标题，摘要/四象限标签/分组由表格自动化生成。支持创建/查询/巡检/状态流转。触发场景与搜索词（满足其一即用）：飞书多维表格、任务管理、个人任务看板、todo、待办、待办自动化、四象限、帮我记个任务、加个任务、查任务、任务表、bitable task management。"
+        "displayName": "LeonAIWorkflow 飞书任务表·个人任务管理多维表格（已弃用，用腾讯文档版）",
+        "version": "0.5.0",
+        "summary": "⚠️ 已弃用：LeonAIWorkflow v2.1 起任务后端统一为腾讯文档智能表格（leon-tencent-smartsheet-tasks），本 skill 仅供存量飞书用户维护旧表使用。触发场景与搜索词：飞书多维表格、bitable task management、飞书任务表（仅存量用户搜索时兜底命中）。"
     },
     "tencent-smartsheet-tasks": {
         "slug": "leon-tencent-smartsheet-tasks",
         "displayName": "LeonAIWorkflow 腾讯文档任务表·智能表格个人任务管理",
-        "version": "0.1.0",
-        "summary": "腾讯文档智能表格作为个人任务唯一事实源（v2.0 主路径，微信扫码授权）：AI 填标题并自动分类四象限/清单，写入后强制回读校验。支持创建/查询/每日日报（助理生成+微信推送）/状态流转；飞书为兜底。触发场景与搜索词（满足其一即用）：腾讯文档、智能表格、任务管理、个人任务看板、todo、待办、四象限、加个任务、查任务、任务表、微信扫码授权、smartsheet task management。"
+        "version": "0.2.0",
+        "summary": "腾讯文档智能表格作为个人任务唯一事实源（v2.1 唯一路径，微信扫码授权）：AI 填标题并自动分类任务标签/清单，写入后强制回读校验。支持创建/查询/每日日报（助理生成+微信推送）/状态流转。工作区含任务表+灵感收集+习惯打卡+学习成长+驾驶舱。触发场景与搜索词（满足其一即用）：腾讯文档、智能表格、任务管理、个人任务看板、todo、待办、四象限、加个任务、查任务、任务表、微信扫码授权、smartsheet task management。"
     }
 }
 
