@@ -1,6 +1,7 @@
 ---
 name: group-chat-digest
-description: This skill should be used when the user forwards WeChat/IM group-chat history (inline text or exported transcript files). It produces a blunt, human-sounding digest organized by topic clusters, extracts actionable items into the user's Feishu bitable task table, and archives any readable links into the ima "待阅读" knowledge base.
+version: 0.5.0
+description: This skill should be used when the user forwards WeChat/IM group-chat history (inline text or exported transcript files). It produces ONLY a blunt, human-sounding digest organized by topic clusters — no task creation, no knowledge-base archiving. Pure summary, nothing stored.
 agent_created: true
 ---
 
@@ -10,13 +11,12 @@ agent_created: true
 用户粘贴的内容先判别：是群聊记录（含多名发言者/时间线）→ 走本 skill；是单条指令（"加个任务""总结这篇"）→ 按对应 skill 处理，不跑群聊总结流程。
 
 
-# 群聊总结 → 摘要 + 行动项入表 + 顺手入库
+# 群聊总结 → 纯要点提炼（只总结，不存储）
 
 ## Overview
-用户把群聊记录转发过来 = 不想自己看。这个 skill 做三件事，一次交付：
-1. **总结**：极简、直白、像群友转述的干货摘要（不是 AI 八股）。
-2. **行动项入表**：摘要里所有"谁要做什么"提取成任务，写入腾讯文档智能表格任务表（见 `tencent-smartsheet-tasks` skill）。
-3. **顺手入库**：群里出现的可读链接按清洗规则存进 ima「待阅读」（见 `ima-inbox` skill）。
+用户把群聊记录转发过来 = 不想自己看。这个 skill 只做一件事：
+**总结**：极简、直白、像群友转述的干货摘要（不是 AI 八股）。
+不做任务入表、不做 ima 入库——那些是独立指令，用户明说才做。
 
 ## Workflow
 
@@ -30,41 +30,14 @@ agent_created: true
 - **宁缺毋滥**：寒暄、表情包、玩梗、无信息量闲聊一律不写。判断标准：这条信息用户看了能不能"利用"或"学到"？不能就不写。纯水群 3 行收尾，干货群最多 15 行，不许注水。
 - 只保留四类：实用经验/踩坑结论、工具/教程分享、重要新闻/政策变动、有价值的不同意见。
 
-### Step 3 — 行动项 → 多维表格
-扫 transcript 提取行动项，判断标准（满足其一即入表）：
-- 有人明确承诺"我来做 X / 我去查 X / 周五前发 X"
-- 会上/群里形成共识要做的事（"我们得""下次要""回头把"）
-- 对用户自己有明确可行动的下一步
+### Step 3 — 交付
+直接输出摘要正文，不加"已入表/已入库"之类的存储回执（本 skill 不做任何存储）。
 
-每个行动项调用 `tencent-smartsheet-tasks` skill 创建任务：**只填标题和描述**。描述里写明：来源群名、原话摘要、涉及的人。
-
-### Step 4 — 顺手入库
-群内可读链接（公众号/X/小红书/论文）按 `ima-inbox` skill 的清洗规则批量导入「待阅读」。视频号/断链/纯图片跳过。
-
-### Step 5 — 交付报告（固定结构）
-```
-## 群聊速览：<群名/日期>
-<分簇要点正文>
-
-## 📋 已入任务表 N 项
-- [标题]（负责人：xx，来源：原话摘要）
-
-## 📚 本次入库 N 条
-- <标题>（来源，已剥参/未剥参）
-- 未入库：视频号×2（无直链）、1 条断链
-
-一句话计数：「今日待阅读累计 +N 条，任务表新增 N 项」
-```
-
-## Target knowledge base（首次使用前必须初始化）
-- 库名：待阅读；fallback 库名：已阅（归档用）
-- knowledge_base_id 通过 `mcp__ima-mcp__get_addable_knowledge_base_list` 现场解析，解析结果写入用户 `MEMORY.md` 后续直接引用
-- ima 掉线时请用户从「+」菜单重连，勿擅自改存其它库
-
-## Known limitations
-- ima-mcp 只进不出（无删除/移动），去重需用户在 ima 客户端手动操作。
-- 不跨群去重：同一链接在两个群都出现会各存一次（import_urls 无查重接口）。
+## 边界（用户明说才做，默认不做）
+- 用户在总结后明确说「这些做成任务」→ 调用 `tencent-smartsheet-tasks` skill 逐条入表
+- 用户明确说「把这几个链接存一下」→ 调用 `ima-inbox` skill 入库
+- 用户不说话 → **什么都不存**。宁可少做，不可多做。
 
 ## Notes
 - 总结使命 = 帮用户省时间。"无值得关注"就明说，不硬凑。
-- 用户说「只总结不建任务」→ 跳过 Step 3；说「连图片一起总结」→ 需用户提供图片文件路径，逐张用视觉模型读。
+- 用户说「连图片一起总结」→ 需用户提供图片文件路径，逐张用视觉模型读。
