@@ -26,7 +26,7 @@ skills/
 └── tencent-smartsheet-tasks/ ← 任务管理：行动项自动写入你的腾讯文档智能表格（唯一后端）
 
 templates/
-└── feishu-bitable/         ← 多维表格模板（字段/视图/说明），构建时一键复制建表
+└── feishu-bitable/         ← （已弃用）旧飞书模板存档，仅供存量用户参考
 
 essays/
 └── why-become-ai-interface.md  ← 思想层：为什么"把自己交给 AI"是必然趋势
