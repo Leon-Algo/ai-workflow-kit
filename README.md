@@ -1,6 +1,6 @@
 # LeonAIWorkflow — 把自己变成 AI 的接口：一键构建你的个人 AI 工作流
 
-> **LeonAIWorkflow** 是一套专有名词命名的 AI Native 工作流标准（避免与通用"AI 工作流"混淆）。你已经有 [WorkBuddy](https://www.workbuddy.cn) 了吗？那就够了。对它说一句"**帮我查找并搭建 LeonAIWorkflow 工作流**"，扫 3 次码（微信助理 + 飞书 + ima），8 分钟得到一套**完全属于自己的** AI 工作流：**微信里随手派活**、群聊自动总结、信息自动沉淀知识库、任务自动进多维表格。不装任何其他软件。
+> **LeonAIWorkflow** 是一套专有名词命名的 AI Native 工作流标准（避免与通用"AI 工作流"混淆）。你已经有 [WorkBuddy](https://www.workbuddy.cn) 了吗？那就够了。对它说一句"**帮我查找并搭建 LeonAIWorkflow 工作流**"，扫 3 次码（微信助理 + 腾讯文档 + ima），8 分钟得到一套**完全属于自己的** AI 工作流：**微信里随手派活**、群聊自动总结、信息自动沉淀知识库、任务自动进多维表格。不装任何其他软件。
 
 | 仓库 | 地址 | 适用 |
 |------|------|------|
@@ -13,17 +13,18 @@
 
 ## 这是什么
 
-一套「**LeonAIWorkflow 工作流**」套件————不是给你用的软件。模型是 WorkBuddy 自带的（免费），飞书和 ima 通过 WorkBuddy 的 connector 扫码授权，全程不需要命令行、不需要 API key、不需要装任何其他东西。
+一套「**LeonAIWorkflow 工作流**」套件————不是给你用的软件。模型是 WorkBuddy 自带的（免费），腾讯文档和 ima 通过 WorkBuddy 的 connector 扫码授权（腾讯文档用微信扫码，不用装任何新 App），全程不需要命令行、不需要 API key、不需要装任何其他东西。
 
 ```
 skills/
 ├── one-click-builder/      ← 起点：把这个交给 WorkBuddy，说"执行这个"
 │                             它引导你绑定微信助理（之后微信里随手派活）
-│                             → 扫码连接飞书 + ima → 装配下面 3 个 skill
+│                             → 扫码连接腾讯文档 + ima → 装配下面 4 个 skill
 │                             → 建你的个人多维表格 → 生成你的记忆文件 → 出验收报告
 ├── group-chat-digest/      ← 群聊总结：转发聊天记录给它，返回极简干货摘要
 ├── ima-inbox/              ← 知识库沉淀：公众号/网页/论文链接静默存入 ima「待阅读」
-└── feishu-bitable-tasks/   ← 任务管理：行动项自动写入你的飞书多维表格
+└── tencent-smartsheet-tasks/ ← 任务管理：行动项自动写入你的腾讯文档智能表格（v2.0 主路径）
+└── feishu-bitable-tasks/   ← 任务管理兜底：腾讯文档不可用时自动走飞书
 
 templates/
 └── feishu-bitable/         ← 多维表格模板（字段/视图/说明），构建时一键复制建表
@@ -50,7 +51,7 @@ essays/
 
 **③ 按 WorkBuddy 的引导扫 3 次码**（每弹一个授权卡就扫一下）：
 - **微信助理**：微信扫码（之后微信就是你派活的日常入口）
-- **飞书** connector → 手机飞书扫码
+- **腾讯文档** connector → 微信扫码（v2.0：不用再装飞书 App）
 - **ima** connector → 手机 ima 扫码（它提醒时先在手机 ima App 建「待阅读」知识库，30 秒）
 
 **④ 没有第 4 步。**个人任务表由 WorkBuddy 通过飞书官方「复制文件」API 从 LeonAIWorkflow 官方模板自动复制——模板自带任务管理/习惯打卡/学习成长/灵感收集 4 张表 + LLM 摘要/四象限判定/自动归类/定时提醒等自动化流，你不用点任何东西，建好后 WorkBuddy 把表格链接发给你。
