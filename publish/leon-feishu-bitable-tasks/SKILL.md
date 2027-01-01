@@ -9,6 +9,8 @@ summary: ⚠️ 已弃用：LeonAIWorkflow v2.1 起任务后端统一为腾讯�
 license: MIT
 ---
 
+> ⚠️ **DEPRECATED（已弃用）**：LeonAIWorkflow v2.1 起任务后端统一为腾讯文档智能表格（`tencent-smartsheet-tasks`）。本 skill 仅维护，不新增功能；新用户请勿安装。
+
 # 飞书多维表格任务管理（AI 任务表）
 
 ## Overview

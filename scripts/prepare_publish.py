@@ -19,7 +19,7 @@ SPECS = {
     "ima-inbox": {
         "slug": "leon-ima-inbox",
         "displayName": "LeonAIWorkflow ima收件箱·文章链接静默存入ima知识库待阅读",
-        "version": "0.4.0",
+        "version": "0.4.3",
         "summary": "转发公众号文章/网页/论文链接即静默存入 ima 知识库「待阅读」文件夹：自动清洗跟踪参数、批量导入、计数汇报、不打扰。自动初始化 ima 知识库结构（默认个人库+文件夹）。触发场景与搜索词（满足其一即用）：ima、ima 知识库、待阅读、稍后读、read it later、文章收藏、微信文章保存、公众号文章存档、知识库沉淀、链接存入知识库、把这篇文章存起来、帮我收藏这篇文章。"
     },
     "feishu-bitable-tasks": {
@@ -64,7 +64,8 @@ for name, meta in SPECS.items():
     io.open(dst, 'w', encoding='utf-8').write(out)
     print(f'OK {name} -> {dst} (v{meta["version"]})')
 
-sys.exit(0 if ok else 1)
+if not ok:
+    sys.exit(1)
 
 
 # ---- plugins/ 镜像同步（消灭手动维护的副本）----

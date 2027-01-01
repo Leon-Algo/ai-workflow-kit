@@ -2,7 +2,7 @@
 name: ima-inbox
 description: This skill should be used when the user pastes or forwards links (official-account articles, websites, papers) or says "存/收藏/待阅读". It cleans tracking params, batches links into the user's ima "待阅读" knowledge base silently, and later moves digested items to "已阅" on demand. Default is silent inbox collection — no confirmation prompts, batch summary with counts only.
 agent_created: true
-version: 0.3.3
+version: 0.4.3
 ---
 
 
